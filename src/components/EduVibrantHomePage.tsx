@@ -586,7 +586,7 @@ export default function EduVibrantHomePage({
       <section className="bg-[#FFFFFF] p-6 rounded-2xl border border-[#C4C5D7]/40 shadow-sm flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-[#434655]">
         <div className="flex items-center gap-2">
           <MapPin className="w-4 h-4 text-[#1D4ED8]" />
-          <span>רחוב רפאל איתן 3, אם המושבות, פתח תקווה</span>
+          <span>רחוב ויצמן 46, פתח תקווה</span>
           <span>•</span>
           <a 
             href="https://waze.com/ul?q=שש+שנתי+משה+ארנס+פתח+תקוה" 
@@ -598,10 +598,10 @@ export default function EduVibrantHomePage({
           </a>
           <span>•</span>
           <a 
-            href="tel:039130700" 
+            href="tel:037349373" 
             className="text-[#1D4ED8] font-bold hover:underline"
           >
-            מזכירות: 03-9130700
+            מזכירות: 03-734-9373
           </a>
         </div>
 

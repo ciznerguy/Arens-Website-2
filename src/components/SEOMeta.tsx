@@ -21,6 +21,7 @@ export default function SEOMeta({ activeTab, selectedInternalPageUrl }: SEOMetaP
       "name": "שש-שנתי ע\"ש משה ארנס פתח תקווה",
       "address": {
         "@type": "PostalAddress",
+        "streetAddress": "ויצמן 46",
         "addressLocality": "פתח תקווה",
         "addressCountry": "IL"
       },
