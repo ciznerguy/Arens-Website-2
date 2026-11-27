@@ -338,7 +338,7 @@ export const allTeachersList: StaffMember[] = [
     "roleDescription": "מחנכת י'2 מורה לכימיה חט\"ע רכזת שכבה י' ורכזת מגמה כימיה",
     "email": "1002112929@taded.org.il",
     "bio": "מחנכת י'2, מורה לכימיה חט\"ע, רכזת שכבה י' ורכזת מגמת כימיה.",
-    "imageUrl": "/assets/aistudio/staff-34.jpeg",
+    "imageUrl": "/assets/aistudio/staff-34-watercolor.jpg",
     "isManagement": false
   },
   {
