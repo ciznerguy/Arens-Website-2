@@ -71,6 +71,7 @@ export interface InternalPage {
   category: string;
   subtitle?: string;
   imageUrl?: string;
+  imagePosition?: string;
   icon?: string;
   content: string[];
   audience?: 'students' | 'parents' | 'teachers' | 'all' | 'תלמידים' | 'הורים' | 'מורים' | 'כללי';

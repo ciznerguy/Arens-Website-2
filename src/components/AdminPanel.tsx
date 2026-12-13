@@ -5751,7 +5751,7 @@ export default function AdminPanel({ onClose, onNavigateToPage, activeTheme, onT
                                     type="text"
                                     value={cls.specialty || ''}
                                     onChange={(e) => handleUpdateGradeClass(idx, 'specialty', e.target.value)}
-                                    placeholder="למשל: רובוטיקה, מנהיגות, אמנויות..."
+                                    placeholder="למשל: מנהיגות, אמנויות..."
                                     className="w-full bg-[#101b33] border border-school-line/60 rounded-lg py-2 px-3 text-xs text-white focus:outline-none focus:border-school-cyan"
                                   />
                                 </div>

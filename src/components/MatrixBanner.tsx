@@ -24,7 +24,6 @@ export default function MatrixBanner({ setActiveTab }: MatrixBannerProps) {
       'טכנולוגיה',
       'אנושיות',
       'סייבר',
-      'רובוטיקה',
       'מדעים',
       'מנהיגות',
       'יזמות',
@@ -253,7 +252,7 @@ export default function MatrixBanner({ setActiveTab }: MatrixBannerProps) {
           transition={{ duration: 0.8, delay: 0.3 }}
           className="text-xs md:text-sm text-slate-300 font-light max-w-2xl leading-relaxed hidden sm:block select-none"
         >
-          מרחב חינוכי מתקדם המשלב למידת חקר, פיתוח פרויקטים טכנולוגיים, הגנת סייבר ורובוטיקה, 
+          מרחב חינוכי מתקדם המשלב למידת חקר, פיתוח פרויקטים טכנולוגיים, הגנת סייבר, 
           לצד מחויבות חברתית עמוקה ופיתוח מיומנויות המנהיגות של העתיד.
         </motion.p>
 

@@ -31,12 +31,6 @@ export const schoolNewsArticles: NewsArticle[] = [
     url: "course/cyber-signup"
   },
   {
-    title: "גמר אליפות הרובוטיקה הארצית",
-    content: "נבחרת הרובוטיקה הבית-ספרית של משה ארנס קטפה את המקום הראשון בגמר הארצי ותייצג את ישראל בגאווה רבה בתחרות העולמית הקרובה!",
-    imageUrl: "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=400&q=80",
-    url: "course/robotics-championship"
-  },
-  {
     title: "הישגים יוצאי דופן בבחינות הבגרות",
     content: "גאווה מקומית עצומה: הישג של 100% זכאות לבגרות לתלמידי מחזור ט\' המצטיינים במקצועות המדעים, הטכנולוגיה, הסייבר והפיזיקה!",
     imageUrl: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=400&q=80",
@@ -91,7 +85,7 @@ export const gradesData: GradeLevel[] = [
     ],
     description: "שכבת המעבר וההסתגלות לבית הספר. דגש על רכישת מיומנויות למידה עצמאיות, גיבוש חברתי, והכרת מסלולי הייחודיות השונים של בית הספר.",
     classes: [
-      { id: 'z1', name: "ז' 1 - מדעי-טכנולוגי", homeroomTeacher: 'מחנכ/ת הכיתה', room: 'קומה 1, חדר 101', specialty: 'סייבר מטריקס ורובוטיקה' },
+      { id: 'z1', name: "ז' 1 - מדעי-טכנולוגי", homeroomTeacher: 'מחנכ/ת הכיתה', room: 'קומה 1, חדר 101', specialty: 'סייבר מטריקס' },
       { id: 'z2', name: "ז' 2 - כיתת מופת", homeroomTeacher: 'מחנכ/ת הכיתה', room: 'קומה 1, חדר 102', specialty: 'מצוינות מתמטית-מדעית' },
       { id: 'z3', name: "ז' 3 - ספורט והישגיות", homeroomTeacher: 'מחנכ/ת הכיתה', room: 'קומה 1, חדר 103', specialty: 'חינוך גופני ומנהיגות' },
       { id: 'z4', name: "ז' 4 - כיתה עיונית", homeroomTeacher: 'מחנכ/ת הכיתה', room: 'קומה 1, חדר 104' },
@@ -194,17 +188,6 @@ export const learningSpacesData: LearningSpace[] = [
     resources: [
       { title: 'פורטל הלמידה של משרד החינוך', url: 'https://students.education.gov.il/' },
       { title: 'מערכת משוב למעקב פדגוגי', url: 'https://web.mashov.info/' }
-    ]
-  },
-  {
-    id: 'space-robotics',
-    name: 'מסלול רובוטיקה: העתיד מתחיל כאן',
-    coordinator: 'רכז/ת התחום',
-    iconName: 'Wrench',
-    description: 'תכנית ייחודית שבה תלמידי בית הספר מתנסים בתכנון, בנייה מכנית ותכנות של מערכות רובוטיות אוטונומיות. המסלול משלב הדמיה, עבודה מעשית ופיתוח מיומנויות פתרון בעיות ועבודת צוות.',
-    topics: ['תכנון ובנייה מכנית', 'תכנות בקרים וחיישנים', 'פתרון אתגרים הנדסיים', 'עבודת צוות ורוח קבוצתית'],
-    resources: [
-      { title: 'פורטל התלמידים הלאומי', url: 'https://students.education.gov.il/' }
     ]
   },
   {

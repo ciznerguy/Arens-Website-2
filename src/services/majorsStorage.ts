@@ -215,10 +215,10 @@ export const DEFAULT_MAJORS: SchoolMajor[] = [
       'עבודת חקר עצמאית מונחית'
     ],
     targetGrades: "שכבות י'-יב'",
-    contactPerson: 'איילה ברונשטיין ואורה שוורץ',
-    coordinatorName: 'איילה ברונשטיין ואורה שוורץ',
-    coordinatorContact: 'ayalabronstein@gmail.com',
-    hoursPerWeek: '5 יח"ל לבגרות',
+    contactPerson: 'אורה שוורץ',
+    coordinatorName: 'אורה שוורץ',
+    coordinatorContact: '1005339870@taded.org.il',
+    hoursPerWeek: '10 יח"ל לבגרות',
     isFeatured: true,
     isActive: false
   },

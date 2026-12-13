@@ -552,6 +552,22 @@ export default function App() {
     };
   }, []);
 
+  // Keep the address bar in step with the page that is open, so every page has its own link
+  useEffect(() => {
+    const currentHash = window.location.hash.replace(/^#/, '');
+    let wantedHash = '';
+    if (activeTab === 'internal-page' && selectedInternalPageUrl && selectedInternalPageUrl !== 'home-page-1') {
+      wantedHash = selectedInternalPageUrl;
+    } else if (activeTab === 'major-page' && selectedMajorId) {
+      wantedHash = 'major-' + selectedMajorId;
+    } else if (activeTab === 'home' && (currentHash.startsWith('course/') || currentHash.startsWith('major-'))) {
+      wantedHash = 'home';
+    }
+    if (wantedHash !== '' && wantedHash !== currentHash) {
+      window.location.hash = wantedHash;
+    }
+  }, [activeTab, selectedInternalPageUrl, selectedMajorId]);
+
   // News Article Selected Modal state
   const [selectedNewsArticle, setSelectedNewsArticle] = useState<NewsArticle | null>(null);
   
@@ -1595,7 +1611,10 @@ export default function App() {
                 <div id="principal" className="bg-school-panel border border-school-line p-8 md:p-12 rounded-3xl space-y-6 relative overflow-hidden">
                   <div className="absolute top-0 left-0 w-32 h-32 bg-[radial-gradient(circle_at_0%_0%,rgba(34,211,238,0.15),transparent_70%)]" />
                   <span className="text-xs font-bold text-school-cyan uppercase tracking-wider">מנהיגות השש-שנתי</span>
-                  <h3 className="text-2xl md:text-3xl font-black text-school-text">דבר המנהלת - נאווה שקל ששון</h3>
+                  <div className="flex items-center gap-4">
+                    <img src="/assets/aistudio/nava-shekel-sasson.jpeg" alt="נאוה שקל ששון" className="w-24 h-24 md:w-28 md:h-28 rounded-full object-cover object-top border-2 border-school-cyan/30 shrink-0" />
+                    <h3 className="text-2xl md:text-3xl font-black text-school-text">דבר המנהלת - נאווה שקל ששון</h3>
+                  </div>
                   <div className="h-px bg-school-line" />
                   <div className="text-school-muted text-sm leading-relaxed space-y-4">
                     <p className="font-bold text-school-text text-base">קהילת שש-שנתי משה ארנס היקרה,</p>
@@ -1614,7 +1633,10 @@ export default function App() {
                 {/* Middle School Leader Banner */}
                 <div id="middle-school" className="bg-school-panel border border-school-line p-8 md:p-12 rounded-3xl space-y-6">
                   <span className="text-xs font-bold text-school-cyan uppercase tracking-wider">חטיבת הביניים</span>
-                  <h3 className="text-2xl md:text-3xl font-black text-school-text">דבר מנהל חטיבת הנעורים</h3>
+                  <div className="flex items-center gap-4">
+                    <img src="/assets/aistudio/__________f148c680.jpeg" alt="אלי לוין" className="w-24 h-24 md:w-28 md:h-28 rounded-full object-cover object-top border-2 border-school-cyan/30 shrink-0" />
+                    <h3 className="text-2xl md:text-3xl font-black text-school-text">דבר מנהל חטיבת הנעורים</h3>
+                  </div>
                   <div className="h-px bg-school-line" />
                   <p className="text-school-muted text-sm leading-relaxed">
                     חטיבת הביניים היא ציר מעבר משמעותי בחיי המתבגרים. אנו מתמקדים בהקניית סביבת לימודים בטוחה, מכילה ומאפשרת, המשלבת למידה אקדמית רב-תחומית יחד עם פיתוח מיומנויות חברתיות, מנהיגות, יזמות ומחויבות הדדית. אנו פועלים כדי להעניק לכל תלמיד ותלמידה את הכלים הנדרשים לממש את מלוא הפוטנציאל הייחודי הגלום בהם.
@@ -1661,7 +1683,7 @@ export default function App() {
                     </div>
                     <h4 className="font-bold text-school-text">מצוינות STEM וטכנולוגיה</h4>
                     <p className="text-xs text-school-muted leading-relaxed">
-                      חשיפת התלמידים לתחומי המדעים המדויקים, סייבר, רובוטיקה ופיזיקה אווירונאוטית, ועידוד פתרון בעיות אמיתיות מן העולם הדיגיטלי.
+                      חשיפת התלמידים לתחומי המדעים המדויקים, סייבר ופיזיקה אווירונאוטית, ועידוד פתרון בעיות אמיתיות מן העולם הדיגיטלי.
                     </p>
                   </div>
 

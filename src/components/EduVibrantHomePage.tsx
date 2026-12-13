@@ -158,7 +158,7 @@ export default function EduVibrantHomePage({
 
     // Role division filter
     if (staffFilter === 'management') {
-      return teacher.isManagement || teacher.role?.includes('מנהל') || teacher.role?.includes('סגן');
+      return teacher.isManagement;
     }
     if (staffFilter === 'junior') {
       return teacher.role?.includes('חט"נ') || teacher.roleDescription?.includes('חט"נ') || teacher.roleDescription?.includes('נעורים');

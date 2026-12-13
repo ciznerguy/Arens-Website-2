@@ -1376,6 +1376,7 @@ export default function InternalPageViewer({
               <img 
                 src={page.imageUrl} 
                 alt={page.title} 
+                style={{ objectPosition: page.imagePosition || 'center' }}
                 className="w-full h-auto max-h-[480px] object-cover object-center hover:scale-[1.01] transition-transform duration-500"
                 loading="lazy"
                 onError={(e) => {

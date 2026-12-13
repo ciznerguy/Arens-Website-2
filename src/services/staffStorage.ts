@@ -38,8 +38,7 @@ export const consolidateStaff = (rawStaff: StaffMember[]): StaffMember[] => {
       (member.name && member.name.includes('אלנר')) || 
       member.email === 'yaronelner82@gmail.com';
     if (isYaron) {
-      const needsFix = member.isManagement || 
-        member.role?.includes('סגן') || 
+      const needsFix = member.role?.includes('סגן') || 
         member.roleDescription?.includes('סגן') || 
         member.bio?.includes('סגן') ||
         !member.role?.includes('צומחים לדעת') ||
@@ -52,7 +51,7 @@ export const consolidateStaff = (rawStaff: StaffMember[]): StaffMember[] => {
           role: 'רכז צומחים לדעת, רכז מדידה והערכה ומורה לאנגלית חט"ע',
           roleDescription: 'רכז צומחים לדעת, רכז מדידה והערכה ומורה לאנגלית חט"ע',
           bio: 'רכז מרכז "צומחים לדעת", רכז מדידה והערכה ומורה לאנגלית בחטיבה העליונה.',
-          isManagement: false
+          isManagement: member.isManagement
         };
       }
     }

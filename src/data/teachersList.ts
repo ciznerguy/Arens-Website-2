@@ -34,10 +34,10 @@ export const allTeachersList: StaffMember[] = [
   {
     "id": "staff-4",
     "name": "אסאלה אגבאריה",
-    "role": "מורה לכימיה חט\"ע ומורה למדעים חט\"נ",
-    "roleDescription": "מורה לכימיה חט\"ע ומורה למדעים חט\"נ",
+    "role": "מורה למדעים חט\"נ",
+    "roleDescription": "מורה למדעים חט\"נ",
     "email": "1005900157@taded.org.il",
-    "bio": "מורה לכימיה בחטיבה העליונה ומורה למדעים בחטיבת הנעורים.",
+    "bio": "מורה למדעים בחטיבת הנעורים.",
     "imageUrl": "",
     "isManagement": false
   },
@@ -109,7 +109,7 @@ export const allTeachersList: StaffMember[] = [
     "email": "1002361946@taded.org.il",
     "bio": "רכז מרכז \"צומחים לדעת\", רכז מדידה והערכה ומורה לאנגלית בחטיבה העליונה.",
     "imageUrl": "/assets/aistudio/__________9b1dc471.jpeg",
-    "isManagement": false
+    "isManagement": true
   },
   {
     "id": "staff-12",
@@ -309,7 +309,7 @@ export const allTeachersList: StaffMember[] = [
     "email": "1002185618@taded.org.il",
     "bio": "סגן מנהל חטיבת הנעורים, מוביל שכבה ט' ומחנך כיתה ט4.",
     "imageUrl": "/assets/aistudio/staff-31.jpeg",
-    "isManagement": true
+    "isManagement": false
   },
   {
     "id": "staff-32",
@@ -1109,7 +1109,7 @@ export const allTeachersList: StaffMember[] = [
     "email": "1002084284@taded.org.il",
     "bio": "יועצת שכבת ט' ומחנכת כיתה ט1 בחטיבת הנעורים.",
     "imageUrl": "",
-    "isManagement": false
+    "isManagement": true
   },
   {
     "id": "staff-113",
@@ -1249,7 +1249,7 @@ export const allTeachersList: StaffMember[] = [
     "email": "1002011426@taded.org.il",
     "bio": "סגנית מנהל חטיבת הנעורים, מובילת שכבת ח', מחנכת כיתה ח3 ומורה לעברית וספרות.",
     "imageUrl": "",
-    "isManagement": true
+    "isManagement": false
   },
   {
     "id": "staff-127",

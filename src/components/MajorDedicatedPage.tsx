@@ -104,7 +104,7 @@ export const MajorDedicatedPage: React.FC<MajorDedicatedPageProps> = ({
       if (kMatch) return kMatch;
     }
     if (majorIdSafe.includes('social') || majorTitleSafe.includes('מדעי החברה') || majorTitleSafe.includes('פסיכולוגיה')) {
-      const socMatch = allTeachersList.find(t => t.name && (t.name.includes('ברונשטיין') || t.name.includes('שוורץ')));
+      const socMatch = allTeachersList.find(t => t.name && t.name.includes('שוורץ'));
       if (socMatch) return socMatch;
     }
     if (majorIdSafe.includes('cyber-geo') || majorTitleSafe.includes('גיאוגרפיה') || majorTitleSafe.includes('גאוגרפיה')) {
