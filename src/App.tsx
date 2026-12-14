@@ -745,6 +745,7 @@ export default function App() {
         { t: "שכבה יב׳ (מחזור יב׳)", url: "course/%d7%97%d7%98%d7%a2-2/%d7%a9%d7%9b%d7%91%d7%aa-%d7%99%d7%91/" },
         { isHeader: true, t: "תוכניות וטקסים בחט״ע" },
         { t: "סמינר דמוקרטיה ויום רבין 🕯️", url: "course/high-school/rabin-memorial-ceremony" },
+        { t: "הכנה לצה״ל", url: "course/idf-preparation" },
         { isHeader: true, t: "אקדמיה ומגמות" },
         { t: "חוברת מגמות תשפ״ז 📚", tab: "majors" },
         { t: "מרחב צומחים לדעת בתיכון", url: "course/tzomchim-ladaat" }
