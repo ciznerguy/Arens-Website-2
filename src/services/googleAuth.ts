@@ -71,33 +71,7 @@ export const matchStaffMemberByGoogleProfile = (
   const staticMatch = allTeachersList.find(s => s.email?.trim().toLowerCase() === cleanEmail);
   if (staticMatch) return staticMatch;
 
-  // 3. Name alias match (e.g. Ella Kreiczer -> אלה קריצר)
-  const aliasedHebrewName = KNOWN_NAME_ALIASES[cleanName];
-  if (aliasedHebrewName) {
-    const matchByAlias = staffList.find(s => normalizeName(s.name) === normalizeName(aliasedHebrewName)) ||
-                          allTeachersList.find(s => normalizeName(s.name) === normalizeName(aliasedHebrewName));
-    if (matchByAlias) return matchByAlias;
-  }
-
-  // 4. Exact normalized name match
-  const matchByName = staffList.find(s => normalizeName(s.name) === cleanName) ||
-                      allTeachersList.find(s => normalizeName(s.name) === cleanName);
-  if (matchByName) return matchByName;
-
-  // 5. Partial name match (both first and last name present)
-  const nameParts = cleanName.split(' ').filter(p => p.length > 1);
-  if (nameParts.length >= 2) {
-    const candidate = staffList.find(s => {
-      const sNorm = normalizeName(s.name);
-      return nameParts.every(part => sNorm.includes(part));
-    }) || allTeachersList.find(s => {
-      const sNorm = normalizeName(s.name);
-      return nameParts.every(part => sNorm.includes(part));
-    });
-
-    if (candidate) return candidate;
-  }
-
+  // Matching by the Google display name was removed: the name can be changed by the user, the email cannot.
   return null;
 };
 

@@ -719,6 +719,10 @@ export default function App() {
       tab: "home"
     },
     {
+      t: "אודות",
+      tab: "about"
+    },
+    {
       t: "חטיבת נעורים",
       url: "students-junior",
       sub: [

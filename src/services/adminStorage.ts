@@ -166,3 +166,27 @@ export const fetchAdminConfigFromCloud = async () => {
   }
   return null;
 };
+
+/**
+ * True when this email is in the database admin list (access/editors), the same list the Firestore rules use.
+ * Only admins can read that document, so for anyone else the read fails and the answer is false.
+ */
+export const checkIsServerAdmin = async (email?: string | null): Promise<boolean> => {
+  if (!email) {
+    return false;
+  }
+  try {
+    const snap = await getDoc(doc(db, 'access', 'editors'));
+    if (!snap.exists()) {
+      return false;
+    }
+    const emails = snap.data().emails;
+    if (!Array.isArray(emails)) {
+      return false;
+    }
+    const clean = email.trim().toLowerCase();
+    return emails.some((e: string) => String(e).trim().toLowerCase() === clean);
+  } catch (err) {
+    return false;
+  }
+};

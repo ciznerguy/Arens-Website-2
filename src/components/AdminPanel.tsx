@@ -1,7 +1,7 @@
 import { saveStaffMember, deleteStaffMember, resetStaffToDefaults, getStoredStaffMembers, subscribeToStaffMembers, isGuyTsizner } from '../services/staffStorage';
 import { saveNewsArticle, deleteNewsArticle, resetNewsToDefaults, getStoredNews, saveSetting } from '../services/cmsStorage';
 import { syncPageOverrideToCloud, syncGradeClassesToCloud } from '../services/pagesStorage';
-import { syncAdminConfigToCloud, subscribeToAdminSettings, fetchAdminConfigFromCloud, getStoredEditors, getStoredContactEmails, SecretaryContactEmails, DEFAULT_CONTACT_EMAILS } from '../services/adminStorage';
+import { syncAdminConfigToCloud, subscribeToAdminSettings, fetchAdminConfigFromCloud, getStoredEditors, checkIsServerAdmin, getStoredContactEmails, SecretaryContactEmails, DEFAULT_CONTACT_EMAILS } from '../services/adminStorage';
 import { processGoogleLoginResult, matchStaffMemberByGoogleProfile, isOrganizationalEmail } from '../services/googleAuth';
 import { signInWithGoogle, signOutFirebase, waitForAuthUser } from '../services/firebaseAuth';
 import React, { useState, useEffect, useMemo } from 'react';
@@ -194,6 +194,8 @@ interface AdminPanelProps {
 export default function AdminPanel({ onClose, onNavigateToPage, activeTheme, onThemeChange, initialStaffEmail }: AdminPanelProps) {
   // Authentication State
   const [isLoggedIn, setIsLoggedIn] = useState<boolean>(false);
+  // True only when the signed-in email is in the database list access/editors (the same list the Firestore rules use)
+  const [isServerAdmin, setIsServerAdmin] = useState<boolean>(false);
   const [loginEmail, setLoginEmail] = useState<string>(initialStaffEmail || '');
   const [loginPassword, setLoginPassword] = useState<string>('');
   const [loginError, setLoginError] = useState<string | null>(null);
@@ -416,25 +418,19 @@ export default function AdminPanel({ onClose, onNavigateToPage, activeTheme, onT
   };
 
   // Role detection helpers
-  const isSuperAdmin = (role: string) => {
-    const userMail = (currentUser?.email || loginEmail || '').toLowerCase().trim();
-    if (userMail === 'me@ciznerguy.com' || userMail === 'ciznerguy@taded.org.il' || userMail === 'guy.tzizner@arens.school' || userMail === '1003045545@taded.org.il') {
-      if (impersonatedRole && !impersonatedRole.includes('סופר אדמין') && !impersonatedRole.includes('מנהל ראשי') && !impersonatedRole.includes('ציזנר')) {
-        return false;
-      }
-      return true;
+  // Full admin = the email is in the database admin list (access/editors). The role text no longer decides this.
+  // The junior high director is in that list too, but the panel limits him to the junior high.
+  const isSuperAdmin = (_role: string) => {
+    if (!isServerAdmin) {
+      return false;
     }
-    const r = (role || '').toLowerCase();
-    return r === 'מנהל ראשי' || 
-           r === 'סופר אדמין' || 
-           r === 'סופר אדמין (super admin)' || 
-           r.includes('סופר אדמין') ||
-           r.includes('ציזנר') ||
-           r === 'מנהלת שש-שנתי' || 
-           r === 'מנהלת שש שנתי' || 
-           r === 'מנהל מערכת' || 
-           r.includes('שקל ששון') || 
-           r.includes('נאוה שקל');
+    if (isJuniorHighDirector(currentUser?.role || '')) {
+      return false;
+    }
+    if (impersonatedRole && !impersonatedRole.includes('סופר אדמין') && !impersonatedRole.includes('מנהל ראשי') && !impersonatedRole.includes('ציזנר')) {
+      return false;
+    }
+    return true;
   };
 
   const isJuniorHighDirector = (role: string) => {
@@ -447,14 +443,7 @@ export default function AdminPanel({ onClose, onNavigateToPage, activeTheme, onT
   };
 
   const isAdmin = (role: string) => {
-    return isSuperAdmin(role) || 
-           isJuniorHighDirector(role) ||
-           role === 'אדמין' || 
-           role === 'אדמין (Admin)' || 
-           role.includes('סגן') || 
-           role.includes('סגנית') || 
-           role.includes('מנהל חטיב') || 
-           role.includes('מנהלת חטיב');
+    return isSuperAdmin(role) || isJuniorHighDirector(role);
   };
 
   const isFullSiteAdmin = (role: string) => {
@@ -1006,6 +995,7 @@ export default function AdminPanel({ onClose, onNavigateToPage, activeTheme, onT
         if (!firebaseUser || firebaseEmail !== cleanEmail) {
           throw new Error('No verified Firebase session for the saved user');
         }
+        checkIsServerAdmin(cleanEmail).then(setIsServerAdmin);
         const storedEditors = getStoredEditors();
         const matchedEditor = storedEditors.find(ed => ed.email.trim().toLowerCase() === cleanEmail) ||
                               DEFAULT_EDITORS.find(ed => ed.email.trim().toLowerCase() === cleanEmail);
@@ -1489,6 +1479,7 @@ export default function AdminPanel({ onClose, onNavigateToPage, activeTheme, onT
         throw notAuthorized;
       }
       const loggedUser = result.user;
+      setIsServerAdmin(await checkIsServerAdmin(loggedUser.email));
 
       localStorage.setItem('arens_cms_token', 'firebase_auth');
       localStorage.setItem('arens_cms_user', JSON.stringify(loggedUser));
@@ -1516,6 +1507,7 @@ export default function AdminPanel({ onClose, onNavigateToPage, activeTheme, onT
     localStorage.removeItem('arens_cms_token');
     localStorage.removeItem('arens_cms_user');
     setIsLoggedIn(false);
+    setIsServerAdmin(false);
     setCurrentUser(null);
   };
 

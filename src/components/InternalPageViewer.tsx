@@ -2003,7 +2003,7 @@ export default function InternalPageViewer({
           )}
 
           {/* Dedicated Hub Blocks for High School Students Portal */}
-          {(pageUrl === 'students-high' || pageUrl === 'course/חטע' || pageUrl.includes('%d7%97%d7%98%d7%a2-2') || page.title.includes('לתלמידי חטיבה עליונה') || page.title.includes('חטיבה עליונה')) && (
+          {(pageUrl === 'students-high' || pageUrl === 'course/חטע' || pageUrl.includes('%d7%97%d7%98%d7%a2-2') || page.title.includes('לתלמידי חטיבה עליונה') || page.title.includes('חטיבה עליונה')) && page.category !== 'שירותים להורים' && (
             <HighSchoolGradeCards onNavigateToPage={onNavigateToPage} />
           )}
 
