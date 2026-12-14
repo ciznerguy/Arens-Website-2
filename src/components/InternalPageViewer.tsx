@@ -1445,6 +1445,21 @@ export default function InternalPageViewer({
             );
           })()}
 
+          {/* Optional call-to-action link button (e.g. online payment) */}
+          {page.actionLink && (
+            <div className="pt-2">
+              <a
+                href={page.actionLink.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-school-cyan text-slate-950 font-black text-sm hover:bg-cyan-300 transition-all shadow-md shadow-school-cyan/20 cursor-pointer"
+              >
+                <ExternalLink className="w-4 h-4" />
+                <span>{page.actionLink.label}</span>
+              </a>
+            </div>
+          )}
+
           {/* Dedicated Parents Meeting Presentation Slide Deck */}
           {(pageUrl.includes('asifat-horim') || page.title.includes('אסיפת הורים') || pageUrl.includes('אסיפת-הורים') || pageUrl.includes('%d7%90%d7%a1%d7%99%d7%a4%d7%aa-%d7%94%d7%95%d7%a8%d7%99%d7%9d')) && (
             <div className="space-y-4 pt-2">

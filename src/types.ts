@@ -110,6 +110,7 @@ export interface InternalPage {
   }[];
   flipbookUrl?: string;
   flipbookTitle?: string;
+  actionLink?: { label: string; url: string };
   isJuniorShared?: boolean;
   isHighSchoolShared?: boolean;
   grades?: string[];

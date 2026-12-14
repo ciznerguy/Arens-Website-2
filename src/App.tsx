@@ -731,7 +731,9 @@ export default function App() {
         { t: "יום הזיכרון ליצחק רבין ז״ל 🕯️", url: "course/junior/rabin-memorial-ceremony" },
         { t: "שישי אישי ומרכז הלמידה", url: "course/%d7%97%d7%98%d7%91/%d7%a9%d7%99%d7%a9%d7%99-%d7%90%d7%99%d7%a9%d7%99/" },
         { t: "המסעאו״ת - פיתוח מיומנויות", url: "course/%d7%97%d7%98%d7%91/%d7%9e%d7%a1%d7%a2%d7%90%d7%95%d7%aa-2/" },
-        { t: "דבר מנהל חטיבת הנעורים", url: "course/%d7%93%d7%91%d7%a8-%d7%9e%d7%a0%d7%94%d7%9c-%d7%97%d7%98%d7%91%d7%aa-%d7%94%d7%a0%d7%a2%d7%95%d7%a8%d7%99%d7%9d/" }
+        { t: "דבר מנהל חטיבת הנעורים", url: "course/%d7%93%d7%91%d7%a8-%d7%9e%d7%a0%d7%94%d7%9c-%d7%97%d7%98%d7%91%d7%aa-%d7%94%d7%a0%d7%a2%d7%95%d7%a8%d7%99%d7%9d/" },
+        { isHeader: true, t: "שירותים להורים" },
+        { t: "תשלומי הורים חטיבת הנעורים", url: "course/payments-junior" }
       ]
     },
     {
@@ -746,6 +748,8 @@ export default function App() {
         { isHeader: true, t: "תוכניות וטקסים בחט״ע" },
         { t: "סמינר דמוקרטיה ויום רבין 🕯️", url: "course/high-school/rabin-memorial-ceremony" },
         { t: "הכנה לצה״ל", url: "course/idf-preparation" },
+        { isHeader: true, t: "שירותים להורים" },
+        { t: "תשלומי הורים חטיבה עליונה", url: "course/%d7%aa%d7%a9%d7%9c%d7%95%d7%9e%d7%99-%d7%94%d7%95%d7%a8%d7%99%d7%9d-%d7%97%d7%98%d7%99%d7%91%d7%94-%d7%a2%d7%9c%d7%99%d7%95%d7%a0%d7%94/" },
         { isHeader: true, t: "אקדמיה ומגמות" },
         { t: "חוברת מגמות תשפ״ז 📚", tab: "majors" },
         { t: "מרחב צומחים לדעת בתיכון", url: "course/tzomchim-ladaat" }
