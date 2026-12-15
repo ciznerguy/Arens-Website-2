@@ -628,7 +628,7 @@ export const allTeachersList: StaffMember[] = [
     "roleDescription": "יועצת חט\"ע",
     "email": "buli1774@gmail.com",
     "bio": "יועצת חינוכית בחטיבה העליונה.",
-    "imageUrl": "",
+    "imageUrl": "/assets/counselors/inbal-israeli-londin.jpeg",
     "isManagement": false
   },
   {
