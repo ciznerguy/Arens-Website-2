@@ -20,11 +20,12 @@ const rules = readFileSync(join(root, "firestore.rules"), "utf8");
 // --- People from the permissions table ------------------------------------------------------
 const permSrc = readFileSync(join(root, "src/data/permissions.ts"), "utf8");
 const ENGLISH_PAGE_KEY = /export const ENGLISH_PAGE_KEY = '([^']+)'/.exec(permSrc)[1];
+const TZOMCHIM_PAGE_KEY = /export const TZOMCHIM_PAGE_KEY = '([^']+)'/.exec(permSrc)[1];
 const table = permSrc
   .split("\n")
   .map(l => l.trim())
   .filter(l => l.startsWith("{ name:"))
-  .map(l => new Function("ENGLISH_PAGE_KEY", "return (" + l.replace(/,$/, "") + ");")(ENGLISH_PAGE_KEY));
+  .map(l => new Function("ENGLISH_PAGE_KEY", "TZOMCHIM_PAGE_KEY", "return (" + l.replace(/,$/, "") + ");")(ENGLISH_PAGE_KEY, TZOMCHIM_PAGE_KEY));
 const person = name => {
   const p = table.find(r => r.name === name);
   if (!p) throw new Error("not in permissions table: " + name);
@@ -189,6 +190,19 @@ describe("major coordinator", () => {
     const key = GRADE["יב"];
     await assertFails(setDoc(doc(db, "page_overrides", pageDocId(key)), { key, pageJson: "{}" }));
     await assertFails(setDoc(doc(db, "grade_classes/יב"), { classesJson: "[]" }));
+  });
+});
+
+// --- Tzomchim Ladaat page editor ------------------------------------------------------------
+describe("Tzomchim Ladaat page editor", () => {
+  const yaron = person("ירון אלנר");
+  test("saves the Tzomchim Ladaat page", async () => {
+    await assertSucceeds(setDoc(doc(user(yaron.emails[0]), "page_overrides", pageDocId(TZOMCHIM_PAGE_KEY)), { key: TZOMCHIM_PAGE_KEY, pageJson: "{}", updatedAt: "now" }));
+  });
+  test("cannot save the English page or a grade page", async () => {
+    const db = user(yaron.emails[0]);
+    await assertFails(setDoc(doc(db, "page_overrides", pageDocId(ENGLISH_PAGE_KEY)), { key: ENGLISH_PAGE_KEY, pageJson: "{}" }));
+    await assertFails(setDoc(doc(db, "page_overrides", pageDocId(GRADE["יב"])), { key: GRADE["יב"], pageJson: "{}" }));
   });
 });
 

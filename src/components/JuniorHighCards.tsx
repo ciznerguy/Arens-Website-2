@@ -80,7 +80,7 @@ export const JuniorHighCards: React.FC<JuniorHighCardsProps> = ({ onNavigateToPa
       accentBorder: "hover:border-teal-400/60",
       iconBg: "bg-teal-500/15 text-teal-400",
       textColor: "group-hover:text-teal-300",
-      url: "course/%d7%97%d7%98%d7%91/%d7%a9%d7%9b%d7%91%d7%aa-%d7%97-%d7%a6%d7%9e%d7%99%d7%97%d7%94-%d7%95%d7%94%d7%a2%d7%9e%d7%a7%d7%94-%d7%9e%d7%92%d7%9c%d7%99%d7%9d-%d7%90%d7%aa-%d7%94%d7%9b%d7%95%d7%97%d7%95%aa-%d7%a9/"
+      url: "course/%d7%97%d7%98%d7%91/%d7%a9%d7%9b%d7%91%d7%aa-%d7%97-%d7%a6%d7%9e%d7%99%d7%97%d7%94-%d7%95%d7%94%d7%a2%d7%9e%d7%a7%d7%94-%d7%9e%d7%92%d7%9c%d7%99%d7%9d-%d7%90%d7%aa-%d7%94%d7%9b%d7%95%d7%97%d7%95%d7%aa-%d7%a9/"
     },
     {
       title: "שכבת ט': בחירות, עצמאות ואחריות",
@@ -155,7 +155,7 @@ export const JuniorHighCards: React.FC<JuniorHighCardsProps> = ({ onNavigateToPa
       url: "course/%d7%97%d7%98%d7%91/%d7%a4%d7%a8%d7%95%d7%99%d7%a7%d7%98-%d7%94%d7%9e%d7%a0%d7%98%d7%95%d7%a8%d7%99%d7%a0%d7%92/"
     },
     {
-      title: "חינוך חברתי חט\"ב",
+      title: "חינוך חברתי וערכי חט\"ב",
       subtitle: "חוויות, טקסים, גיבוש והעצמה ערכית",
       desc: "פעילויות גיבוש, מועצת תלמידים פעילה, אירועי שיא, טקסים חגיגיים והפסקות פעילות.",
       icon: Heart,

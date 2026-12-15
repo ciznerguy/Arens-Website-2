@@ -369,7 +369,7 @@ export default function EduVibrantHomePage({
             </div>
             <button 
               type="button"
-              onClick={() => onNavigateToPage('course/%d7%97%d7%98%d7%91/%d7%97%d7%95%d7%91%d7%a8%d7%aa-%d7%9e%d7%92%d7%9e%d7%95%d7%aa-%d7%aa%d7%a9%d7%a4%d7%95/')}
+              onClick={() => onNavigateToPage('majors')}
               className="text-xs text-[#1D4ED8] font-black flex items-center gap-1 hover:underline cursor-pointer"
             >
               <span>לקטלוג המלא</span>

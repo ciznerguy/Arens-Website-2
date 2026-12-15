@@ -1309,7 +1309,8 @@ export default function InternalPageViewer({
 
   // Related pages in the same category to show in sidebar
   const relatedPages = Object.entries(INTERNAL_PAGES).filter(
-    ([url, p]) => p.category === page.category && url !== pageUrl
+    ([url, p]) => p.category === page.category && url !== pageUrl &&
+      !(page.category === 'חינוך חברתי' && page.divisionScope !== 'junior' && p.divisionScope === 'junior')
   );
 
   return (
@@ -1555,7 +1556,7 @@ export default function InternalPageViewer({
           )}
 
           {/* Dedicated Cards Grid for Social Education Junior High (חינוך חברתי חט"ב) */}
-          {(pageUrl.includes('חינוך-חברתי-חטב') || pageUrl.includes('%d7%97%d7%99%d7%a0%d7%95%d7%9a-%d7%97%d7%91%d7%a8%d7%aa%d7%99-%d7%97%d7%98%d7%91') || page.title.includes('חינוך חברתי חט')) && (
+          {(pageUrl.includes('חינוך-חברתי-חטב') || pageUrl.includes('%d7%97%d7%99%d7%a0%d7%95%d7%9a-%d7%97%d7%91%d7%a8%d7%aa%d7%99-%d7%97%d7%98%d7%91') || page.title.includes('חינוך חברתי חט') || page.title.includes('חינוך חברתי וערכי חט')) && (
             <div className="space-y-4 pt-2">
               <div className="flex items-center justify-between pb-2 border-b border-school-line/50">
                 <div className="flex items-center gap-2">
@@ -1568,6 +1569,86 @@ export default function InternalPageViewer({
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {/* Or U'netina Hanukkah project (student council) */}
+                <div 
+                  onClick={() => onNavigateToPage('course/junior/or-unetina-hanukkah')}
+                  className="group rounded-2xl bg-gradient-to-br from-[#101b33] to-[#0d1424] hover:bg-[#142342] border-2 border-amber-500/40 hover:border-amber-400 shadow-xl transition-all duration-300 hover:-translate-y-1 cursor-pointer flex flex-col justify-between overflow-hidden"
+                >
+                  <div className="relative h-44 w-full overflow-hidden bg-school-panel2">
+                    <img 
+                      src="/assets/junior-social/or-unetina-1.jpg" 
+                      alt="מאירים את הדרך - פרויקט של אור ונתינה" 
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#101b33] via-transparent to-black/30" />
+                    <div className="absolute top-3 inset-x-3 flex items-center justify-between">
+                      <div className="w-8 h-8 rounded-lg bg-black/60 backdrop-blur-md text-amber-400 flex items-center justify-center font-black">
+                        <Heart className="w-4 h-4" />
+                      </div>
+                      <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full border bg-amber-500/80 backdrop-blur-md text-white border-amber-400 shadow">
+                        מועצת התלמידים
+                      </span>
+                    </div>
+                  </div>
+                  <div className="p-5 space-y-3 flex-1 flex flex-col justify-between">
+                    <div>
+                      <h4 className="font-black text-base text-white group-hover:text-amber-300 transition-colors">
+                        מאירים את הדרך: פרויקט של אור ונתינה
+                      </h4>
+                      <p className="text-xs text-amber-300/80 font-medium mt-0.5">
+                        מכירת נרות חנוכה למען עמותת "חיים"
+                      </p>
+                      <p className="text-xs text-school-muted leading-relaxed mt-2 line-clamp-2">
+                        כל ההכנסות ממכירת הנרות נתרמו לעמותה שמסייעת לילדים חולי סרטן ולבני משפחותיהם.
+                      </p>
+                    </div>
+                    <div className="pt-3 border-t border-white/10 flex items-center justify-between text-xs font-bold text-amber-400 group-hover:text-amber-300">
+                      <span>כניסה לדף הפרויקט</span>
+                      <ArrowRight className="w-4 h-4 -scale-x-100 group-hover:translate-x-1 transition-transform" />
+                    </div>
+                  </div>
+                </div>
+
+                {/* Dubonei Hachlama project (grade 8) */}
+                <div 
+                  onClick={() => onNavigateToPage('course/junior/dubonei-hachlama')}
+                  className="group rounded-2xl bg-gradient-to-br from-[#101b33] to-[#0d1424] hover:bg-[#142342] border-2 border-pink-500/40 hover:border-pink-400 shadow-xl transition-all duration-300 hover:-translate-y-1 cursor-pointer flex flex-col justify-between overflow-hidden"
+                >
+                  <div className="relative h-44 w-full overflow-hidden bg-school-panel2">
+                    <img 
+                      src="/assets/junior-social/dubonei-hachlama-1.jpg" 
+                      alt="פרויקט דובוני החלמה בשכבת ח׳" 
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#101b33] via-transparent to-black/30" />
+                    <div className="absolute top-3 inset-x-3 flex items-center justify-between">
+                      <div className="w-8 h-8 rounded-lg bg-black/60 backdrop-blur-md text-pink-400 flex items-center justify-center font-black">
+                        <Heart className="w-4 h-4" />
+                      </div>
+                      <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full border bg-pink-500/80 backdrop-blur-md text-white border-pink-400 shadow">
+                        שכבת ח׳
+                      </span>
+                    </div>
+                  </div>
+                  <div className="p-5 space-y-3 flex-1 flex flex-col justify-between">
+                    <div>
+                      <h4 className="font-black text-base text-white group-hover:text-pink-300 transition-colors">
+                        פרויקט "דובוני החלמה" בשכבת ח׳
+                      </h4>
+                      <p className="text-xs text-pink-300/80 font-medium mt-0.5">
+                        דוכני מכירה ביום ההורים וגיוס של למעלה מ־1,000 ש״ח
+                      </p>
+                      <p className="text-xs text-school-muted leading-relaxed mt-2 line-clamp-2">
+                        תלמידי שכבת ח׳ הפכו את הנתינה לעשייה אמיתית, והפרויקט ממשיך גם בהפנינג באקו ארנס.
+                      </p>
+                    </div>
+                    <div className="pt-3 border-t border-white/10 flex items-center justify-between text-xs font-bold text-pink-400 group-hover:text-pink-300">
+                      <span>כניסה לדף הפרויקט</span>
+                      <ArrowRight className="w-4 h-4 -scale-x-100 group-hover:translate-x-1 transition-transform" />
+                    </div>
+                  </div>
+                </div>
+
                 {/* 1. Newest: Grade 8 Tolerance Month & Children Museum Visit */}
                 <div 
                   onClick={() => onNavigateToPage('course/junior/grade-8-tolerance-month-children-museum')}
@@ -1714,7 +1795,7 @@ export default function InternalPageViewer({
 
                 {/* 3. Community Engagement */}
                 <div 
-                  onClick={() => onNavigateToPage('course/%D7%97%D7%98%D7%91/%D7%9E%D7%A2%D7%95%D7%A8%D7%91%D7%95%AA-%D7%97%D7%91%D7%A8%D7%AA%D7%99-%D7%97%D7%91%D7%a8%D7%aa%D7%99%D7%aa-2/')}
+                  onClick={() => onNavigateToPage('course/%D7%97%D7%98%D7%91/%D7%9E%D7%A2%D7%95%D7%A8%D7%91%D7%95%D7%AA-%D7%97%D7%91%D7%A8%D7%AA%D7%99-%D7%97%D7%91%D7%a8%D7%aa%D7%99%D7%aa-2/')}
                   className="group p-5 rounded-2xl bg-[#0b1324] hover:bg-[#101b33] border border-school-line/60 hover:border-pink-400/60 shadow-lg transition-all duration-300 hover:-translate-y-1 cursor-pointer flex flex-col justify-between"
                 >
                   <div className="space-y-3">
@@ -1791,83 +1872,259 @@ export default function InternalPageViewer({
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {/* 1. Newest: Grade 8 Tolerance Month & Children Museum Visit */}
+                {/* October 7 memorial day */}
                 <div 
-                  onClick={() => onNavigateToPage('course/junior/grade-8-tolerance-month-children-museum')}
-                  className="group rounded-2xl bg-gradient-to-br from-[#101b33] to-[#0d1424] hover:bg-[#142342] border-2 border-teal-500/40 hover:border-teal-400 shadow-xl transition-all duration-300 hover:-translate-y-1 cursor-pointer flex flex-col justify-between overflow-hidden"
+                  onClick={() => onNavigateToPage('course/high-school/oct7-memorial-day')}
+                  className="group p-5 rounded-2xl bg-gradient-to-br from-[#101b33] to-[#0d1424] hover:bg-[#142342] border-2 border-red-500/40 hover:border-red-400 shadow-xl transition-all duration-300 hover:-translate-y-1 cursor-pointer flex flex-col justify-between"
                 >
-                  <div className="relative h-44 w-full overflow-hidden bg-school-panel2">
-                    <img 
-                      src="/assets/aistudio/______2_e99611a7.jpeg" 
-                      alt="חודש הסובלנות בשכבת ח׳ - ביקור במוזיאון הילדים" 
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#101b33] via-transparent to-black/30" />
-                    <div className="absolute top-3 inset-x-3 flex items-center justify-between">
-                      <div className="w-8 h-8 rounded-lg bg-black/60 backdrop-blur-md text-teal-400 flex items-center justify-center font-black">
-                        <HeartHandshake className="w-4 h-4" />
+                  <div className="space-y-3 text-right">
+                    <div className="flex items-center justify-between">
+                      <div className="w-10 h-10 rounded-xl bg-red-500/15 text-red-400 flex items-center justify-center font-black group-hover:scale-110 transition-transform">
+                        <Heart className="w-5 h-5" />
                       </div>
-                      <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full border bg-teal-500/80 backdrop-blur-md text-white border-teal-400 shadow">
-                        פעילות חדשה בשכבה ח׳ 🌟
+                      <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full border bg-red-500/20 text-red-300 border-red-500/40">
+                        שכבות י׳-י״ב
                       </span>
                     </div>
-                  </div>
-                  <div className="p-5 space-y-3 flex-1 flex flex-col justify-between text-right">
                     <div>
-                      <h4 className="font-black text-base text-white group-hover:text-teal-300 transition-colors">
-                        חודש הסובלנות בשכבת ח׳: "דיאלוג בחשכה" ו"הזמנה לשקט"
+                      <h4 className="font-black text-base text-white group-hover:text-red-300 transition-colors">
+                        יום הזיכרון לאירועי ה-7 באוקטובר
                       </h4>
-                      <p className="text-xs text-teal-300/80 font-medium mt-0.5">
-                        ביקור חווייתי וערכי במוזיאון הילדים בחולון
-                      </p>
-                      <p className="text-xs text-school-muted leading-relaxed mt-2 line-clamp-2">
-                        התנסות מעצימה בעולמם של אנשים עם מוגבלות ראייה ושמיעה לפיתוח אמפתיה, כבוד הדדי והבנת האחר.
+                      <p className="text-xs text-red-300/80 font-medium mt-0.5">
+                        "זוכרים, מחזקים, בוחרים בתקווה"
                       </p>
                     </div>
-                    <div className="pt-3 border-t border-white/10 flex items-center justify-between text-xs font-bold text-teal-400 group-hover:text-teal-300">
-                      <span>כניסה לדף הפעילות המלא (גלריית תמונות)</span>
-                      <ArrowRight className="w-4 h-4 -scale-x-100 group-hover:translate-x-1 transition-transform" />
-                    </div>
+                    <p className="text-xs text-school-muted leading-relaxed">
+                      טקס בהובלת שכבת י׳, ופעילות ייחודית בכל שכבה: אומנות של זיכרון, סיור תקומה בעוטף וגבורה אזרחית.
+                    </p>
+                  </div>
+                  <div className="pt-4 mt-3 border-t border-white/10 flex items-center justify-between text-xs font-bold text-red-400 group-hover:text-red-300">
+                    <span>כניסה לדף היום</span>
+                    <ArrowRight className="w-4 h-4 -scale-x-100 group-hover:translate-x-1 transition-transform" />
                   </div>
                 </div>
 
-                {/* 2. Grade 9 Interpersonal Communication & Leadership Workshop */}
+                {/* David Banai lecture (grade 12) */}
                 <div 
-                  onClick={() => onNavigateToPage('course/junior/grade-9-interpersonal-communication-workshop')}
-                  className="group rounded-2xl bg-gradient-to-br from-[#101b33] to-[#0d1424] hover:bg-[#142342] border-2 border-purple-500/40 hover:border-purple-400 shadow-xl transition-all duration-300 hover:-translate-y-1 cursor-pointer flex flex-col justify-between overflow-hidden"
+                  onClick={() => onNavigateToPage('course/high-school/david-banai-lecture')}
+                  className="group p-5 rounded-2xl bg-gradient-to-br from-[#101b33] to-[#0d1424] hover:bg-[#142342] border-2 border-fuchsia-500/40 hover:border-fuchsia-400 shadow-xl transition-all duration-300 hover:-translate-y-1 cursor-pointer flex flex-col justify-between"
                 >
-                  <div className="relative h-44 w-full overflow-hidden bg-school-panel2">
-                    <img 
-                      src="/assets/aistudio/2_a7007af7.jpeg" 
-                      alt="סדנת תקשורת בינאישית ומנהיגות בשכבת ט" 
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#101b33] via-transparent to-black/30" />
-                    <div className="absolute top-3 inset-x-3 flex items-center justify-between">
-                      <div className="w-8 h-8 rounded-lg bg-black/60 backdrop-blur-md text-purple-400 flex items-center justify-center font-black">
-                        <HeartHandshake className="w-4 h-4" />
+                  <div className="space-y-3 text-right">
+                    <div className="flex items-center justify-between">
+                      <div className="w-10 h-10 rounded-xl bg-fuchsia-500/15 text-fuchsia-400 flex items-center justify-center font-black group-hover:scale-110 transition-transform">
+                        <Heart className="w-5 h-5" />
                       </div>
-                      <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full border bg-purple-500/80 backdrop-blur-md text-white border-purple-400 shadow">
-                        פעילות חדשה בשכבה ט׳ 🌟
+                      <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full border bg-fuchsia-500/20 text-fuchsia-300 border-fuchsia-500/40">
+                        שכבת י״ב
                       </span>
                     </div>
-                  </div>
-                  <div className="p-5 space-y-3 flex-1 flex flex-col justify-between text-right">
                     <div>
-                      <h4 className="font-black text-base text-white group-hover:text-purple-300 transition-colors">
-                        סדנת תקשורת בינאישית ומנהיגות בשכבת ט׳
+                      <h4 className="font-black text-base text-white group-hover:text-fuchsia-300 transition-colors">
+                        הרצאת דוד בנאי: "גיל ההתבגרות והתמכרויות"
                       </h4>
-                      <p className="text-xs text-purple-300/80 font-medium mt-0.5">
-                        חיזוק האקלים הבית-ספרי בהובלת "מן אנד מיינד"
-                      </p>
-                      <p className="text-xs text-school-muted leading-relaxed mt-2 line-clamp-2">
-                        מתודיקה מעשית מעולם התיאטרון והאימפרוביזציה: הקשבה פעילה, שפת גוף ותרבות דיון, יישוב קונפליקטים ומנהיגות חברתית.
+                      <p className="text-xs text-fuchsia-300/80 font-medium mt-0.5">
+                        הרצאה של הפסיכולוג הקליני דוד בנאי
                       </p>
                     </div>
-                    <div className="pt-3 border-t border-white/10 flex items-center justify-between text-xs font-bold text-purple-400 group-hover:text-purple-300">
-                      <span>כניסה לדף הפעילות המלא (גלריית תמונות)</span>
-                      <ArrowRight className="w-4 h-4 -scale-x-100 group-hover:translate-x-1 transition-transform" />
+                    <p className="text-xs text-school-muted leading-relaxed">
+                      בניית זהות עצמית, סיכוני התמכרות ומסר מעצים: אישיות חזקה נמדדת ביכולת לעצור ולהתנגד לדחפים.
+                    </p>
+                  </div>
+                  <div className="pt-4 mt-3 border-t border-white/10 flex items-center justify-between text-xs font-bold text-fuchsia-400 group-hover:text-fuchsia-300">
+                    <span>כניסה לדף ההרצאה</span>
+                    <ArrowRight className="w-4 h-4 -scale-x-100 group-hover:translate-x-1 transition-transform" />
+                  </div>
+                </div>
+
+                {/* Anu Museum visit (grade 10) */}
+                <div 
+                  onClick={() => onNavigateToPage('course/high-school/anu-museum-visit')}
+                  className="group p-5 rounded-2xl bg-gradient-to-br from-[#101b33] to-[#0d1424] hover:bg-[#142342] border-2 border-cyan-500/40 hover:border-cyan-400 shadow-xl transition-all duration-300 hover:-translate-y-1 cursor-pointer flex flex-col justify-between"
+                >
+                  <div className="space-y-3 text-right">
+                    <div className="flex items-center justify-between">
+                      <div className="w-10 h-10 rounded-xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center font-black group-hover:scale-110 transition-transform">
+                        <Award className="w-5 h-5" />
+                      </div>
+                      <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full border bg-cyan-500/20 text-cyan-300 border-cyan-500/40">
+                        שכבת י׳
+                      </span>
                     </div>
+                    <div>
+                      <h4 className="font-black text-base text-white group-hover:text-cyan-300 transition-colors">
+                        חודש המנהיגות: ביקור במוזיאון "אנו"
+                      </h4>
+                      <p className="text-xs text-cyan-300/80 font-medium mt-0.5">
+                        מוזיאון העם היהודי בתל אביב
+                      </p>
+                    </div>
+                    <p className="text-xs text-school-muted leading-relaxed">
+                      סיור מודרך ותערוכה על מנהיגים וסגנונות מנהיגות לאורך ההיסטוריה היהודית.
+                    </p>
+                  </div>
+                  <div className="pt-4 mt-3 border-t border-white/10 flex items-center justify-between text-xs font-bold text-cyan-400 group-hover:text-cyan-300">
+                    <span>כניסה לדף הביקור</span>
+                    <ArrowRight className="w-4 h-4 -scale-x-100 group-hover:translate-x-1 transition-transform" />
+                  </div>
+                </div>
+
+                {/* Nekudat Pgasha day (grade 12) */}
+                <div 
+                  onClick={() => onNavigateToPage('course/high-school/nekudat-pgasha-day')}
+                  className="group p-5 rounded-2xl bg-gradient-to-br from-[#101b33] to-[#0d1424] hover:bg-[#142342] border-2 border-orange-500/40 hover:border-orange-400 shadow-xl transition-all duration-300 hover:-translate-y-1 cursor-pointer flex flex-col justify-between"
+                >
+                  <div className="space-y-3 text-right">
+                    <div className="flex items-center justify-between">
+                      <div className="w-10 h-10 rounded-xl bg-orange-500/15 text-orange-400 flex items-center justify-center font-black group-hover:scale-110 transition-transform">
+                        <Heart className="w-5 h-5" />
+                      </div>
+                      <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full border bg-orange-500/20 text-orange-300 border-orange-500/40">
+                        שכבת י״ב
+                      </span>
+                    </div>
+                    <div>
+                      <h4 className="font-black text-base text-white group-hover:text-orange-300 transition-colors">
+                        יום שיא של "נקודת מפגש": המופע "להתבגר"
+                      </h4>
+                      <p className="text-xs text-orange-300/80 font-medium mt-0.5">
+                        מופע קומי וסדנאות עיבוד בקבוצות קטנות
+                      </p>
+                    </div>
+                    <p className="text-xs text-school-muted leading-relaxed">
+                      אתגרי גיל ההתבגרות, לחץ חברתי, אינטימיות ואלכוהול, וכלים להקשבה עצמית, תקשורת ושמירה על גבולות.
+                    </p>
+                  </div>
+                  <div className="pt-4 mt-3 border-t border-white/10 flex items-center justify-between text-xs font-bold text-orange-400 group-hover:text-orange-300">
+                    <span>כניסה לדף היום</span>
+                    <ArrowRight className="w-4 h-4 -scale-x-100 group-hover:translate-x-1 transition-transform" />
+                  </div>
+                </div>
+
+                {/* First order (Tzav Rishon) prep workshop (grade 11) */}
+                <div 
+                  onClick={() => onNavigateToPage('course/high-school/first-order-workshop')}
+                  className="group p-5 rounded-2xl bg-gradient-to-br from-[#101b33] to-[#0d1424] hover:bg-[#142342] border-2 border-violet-500/40 hover:border-violet-400 shadow-xl transition-all duration-300 hover:-translate-y-1 cursor-pointer flex flex-col justify-between"
+                >
+                  <div className="space-y-3 text-right">
+                    <div className="flex items-center justify-between">
+                      <div className="w-10 h-10 rounded-xl bg-violet-500/15 text-violet-400 flex items-center justify-center font-black group-hover:scale-110 transition-transform">
+                        <Award className="w-5 h-5" />
+                      </div>
+                      <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full border bg-violet-500/20 text-violet-300 border-violet-500/40">
+                        שכבת י״א
+                      </span>
+                    </div>
+                    <div>
+                      <h4 className="font-black text-base text-white group-hover:text-violet-300 transition-colors">
+                        סדנת הכנה לצו הראשון
+                      </h4>
+                      <p className="text-xs text-violet-300/80 font-medium mt-0.5">
+                        בהנחיית ארגון "צעד קדימה"
+                      </p>
+                    </div>
+                    <p className="text-xs text-school-muted leading-relaxed">
+                      כלים לפתרון שאלות הדפ"ר, והכנה לריאיון האישי לקראת יום המיונים.
+                    </p>
+                  </div>
+                  <div className="pt-4 mt-3 border-t border-white/10 flex items-center justify-between text-xs font-bold text-violet-400 group-hover:text-violet-300">
+                    <span>כניסה לדף הסדנה</span>
+                    <ArrowRight className="w-4 h-4 -scale-x-100 group-hover:translate-x-1 transition-transform" />
+                  </div>
+                </div>
+
+                {/* Time management workshop (grade 11) */}
+                <div 
+                  onClick={() => onNavigateToPage('course/high-school/time-management-workshop')}
+                  className="group p-5 rounded-2xl bg-gradient-to-br from-[#101b33] to-[#0d1424] hover:bg-[#142342] border-2 border-emerald-500/40 hover:border-emerald-400 shadow-xl transition-all duration-300 hover:-translate-y-1 cursor-pointer flex flex-col justify-between"
+                >
+                  <div className="space-y-3 text-right">
+                    <div className="flex items-center justify-between">
+                      <div className="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center font-black group-hover:scale-110 transition-transform">
+                        <Award className="w-5 h-5" />
+                      </div>
+                      <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full border bg-emerald-500/20 text-emerald-300 border-emerald-500/40">
+                        שכבת י״א
+                      </span>
+                    </div>
+                    <div>
+                      <h4 className="font-black text-base text-white group-hover:text-emerald-300 transition-colors">
+                        סדנת "ניהול זמן ושלבים להצלחה"
+                      </h4>
+                      <p className="text-xs text-emerald-300/80 font-medium mt-0.5">
+                        סדנה של חברת "אדם ומחשבה"
+                      </p>
+                    </div>
+                    <p className="text-xs text-school-muted leading-relaxed">
+                      ארגז כלים לתכנון מקדים, ניהול זמן אפקטיבי, תיעדוף משימות והתמודדות עם חסמים.
+                    </p>
+                  </div>
+                  <div className="pt-4 mt-3 border-t border-white/10 flex items-center justify-between text-xs font-bold text-emerald-400 group-hover:text-emerald-300">
+                    <span>כניסה לדף הסדנה</span>
+                    <ArrowRight className="w-4 h-4 -scale-x-100 group-hover:translate-x-1 transition-transform" />
+                  </div>
+                </div>
+
+                {/* Noam Gershoni lecture (grade 10) */}
+                <div 
+                  onClick={() => onNavigateToPage('course/high-school/gershoni-lecture')}
+                  className="group p-5 rounded-2xl bg-gradient-to-br from-[#101b33] to-[#0d1424] hover:bg-[#142342] border-2 border-sky-500/40 hover:border-sky-400 shadow-xl transition-all duration-300 hover:-translate-y-1 cursor-pointer flex flex-col justify-between"
+                >
+                  <div className="space-y-3 text-right">
+                    <div className="flex items-center justify-between">
+                      <div className="w-10 h-10 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center font-black group-hover:scale-110 transition-transform">
+                        <Award className="w-5 h-5" />
+                      </div>
+                      <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full border bg-sky-500/20 text-sky-300 border-sky-500/40">
+                        שכבת י׳
+                      </span>
+                    </div>
+                    <div>
+                      <h4 className="font-black text-base text-white group-hover:text-sky-300 transition-colors">
+                        הרצאה מעוררת השראה של נועם גרשוני
+                      </h4>
+                      <p className="text-xs text-sky-300/80 font-medium mt-0.5">
+                        טייס חיל האוויר לשעבר ואלוף פאראלימפי
+                      </p>
+                    </div>
+                    <p className="text-xs text-school-muted leading-relaxed">
+                      מסע השיקום, התמודדות עם אתגרים ונחישות עד לפסגת ההישגים הספורטיביים.
+                    </p>
+                  </div>
+                  <div className="pt-4 mt-3 border-t border-white/10 flex items-center justify-between text-xs font-bold text-sky-400 group-hover:text-sky-300">
+                    <span>כניסה לדף ההרצאה</span>
+                    <ArrowRight className="w-4 h-4 -scale-x-100 group-hover:translate-x-1 transition-transform" />
+                  </div>
+                </div>
+
+                {/* Alcohol Generation lecture (grade 10) */}
+                <div 
+                  onClick={() => onNavigateToPage('course/high-school/alcohol-generation-lecture')}
+                  className="group p-5 rounded-2xl bg-gradient-to-br from-[#101b33] to-[#0d1424] hover:bg-[#142342] border-2 border-rose-500/40 hover:border-rose-400 shadow-xl transition-all duration-300 hover:-translate-y-1 cursor-pointer flex flex-col justify-between"
+                >
+                  <div className="space-y-3 text-right">
+                    <div className="flex items-center justify-between">
+                      <div className="w-10 h-10 rounded-xl bg-rose-500/15 text-rose-400 flex items-center justify-center font-black group-hover:scale-110 transition-transform">
+                        <Heart className="w-5 h-5" />
+                      </div>
+                      <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full border bg-rose-500/20 text-rose-300 border-rose-500/40">
+                        שכבת י׳
+                      </span>
+                    </div>
+                    <div>
+                      <h4 className="font-black text-base text-white group-hover:text-rose-300 transition-colors">
+                        הרצאה במסגרת תוכנית "דור האלכוהול"
+                      </h4>
+                      <p className="text-xs text-rose-300/80 font-medium mt-0.5">
+                        מפגש עם איש מקצוע מעולם הברים והאלכוהול
+                      </p>
+                    </div>
+                    <p className="text-xs text-school-muted leading-relaxed">
+                      השפעות האלכוהול, סכנות הצריכה, לחץ חברתי והחשיבות של קבלת החלטות אחראית.
+                    </p>
+                  </div>
+                  <div className="pt-4 mt-3 border-t border-white/10 flex items-center justify-between text-xs font-bold text-rose-400 group-hover:text-rose-300">
+                    <span>כניסה לדף ההרצאה</span>
+                    <ArrowRight className="w-4 h-4 -scale-x-100 group-hover:translate-x-1 transition-transform" />
                   </div>
                 </div>
 
@@ -1899,38 +2156,6 @@ export default function InternalPageViewer({
                   </div>
                   <div className="pt-4 mt-3 border-t border-white/10 flex items-center justify-between text-xs font-bold text-amber-400 group-hover:text-amber-300">
                     <span>כניסה לדף הסמינר והטקס המלא</span>
-                    <ArrowRight className="w-4 h-4 -scale-x-100 group-hover:translate-x-1 transition-transform" />
-                  </div>
-                </div>
-
-                {/* 2. Junior High Rabin Memorial Ceremony */}
-                <div 
-                  onClick={() => onNavigateToPage('course/junior/rabin-memorial-ceremony')}
-                  className="group p-5 rounded-2xl bg-[#0b1324] hover:bg-[#101b33] border border-school-line/60 hover:border-blue-400/60 shadow-lg transition-all duration-300 hover:-translate-y-1 cursor-pointer flex flex-col justify-between"
-                >
-                  <div className="space-y-3 text-right">
-                    <div className="flex items-center justify-between">
-                      <div className="w-10 h-10 rounded-xl bg-blue-500/15 text-blue-400 flex items-center justify-center font-black group-hover:scale-110 transition-transform">
-                        <Heart className="w-5 h-5" />
-                      </div>
-                      <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full border bg-blue-500/15 text-blue-300 border-blue-500/30">
-                        חטיבת הביניים
-                      </span>
-                    </div>
-                    <div>
-                      <h4 className="font-black text-base text-white group-hover:text-blue-300 transition-colors">
-                        יום הזיכרון ליצחק רבין בחטיבת הביניים
-                      </h4>
-                      <p className="text-xs text-school-muted font-medium mt-0.5">
-                        מילים, יוזמות ותקווה בפעולה (שכבות ז׳-ט׳)
-                      </p>
-                    </div>
-                    <p className="text-xs text-school-muted/80 leading-relaxed">
-                      טקס בית-ספרי, כרזות סובלנות ב-AI (ז׳), סדנת ציר זמן וענן מילים (ח׳), ויוזמות מנהיגות לתמיכה בלוחמים ובמשפחות המילואים (ט׳).
-                    </p>
-                  </div>
-                  <div className="pt-4 mt-3 border-t border-white/5 flex items-center justify-between text-xs font-bold text-school-cyan group-hover:text-cyan-300">
-                    <span>צפייה בטקס חט״ב המלא</span>
                     <ArrowRight className="w-4 h-4 -scale-x-100 group-hover:translate-x-1 transition-transform" />
                   </div>
                 </div>
@@ -1969,7 +2194,7 @@ export default function InternalPageViewer({
 
                 {/* 4. Community Engagement */}
                 <div 
-                  onClick={() => onNavigateToPage('course/%D7%97%D7%98%D7%91/%D7%9E%D7%A2%D7%95%D7%A8%D7%91%D7%95%AA-%D7%97%D7%91%D7%A8%D7%AA%D7%99-%D7%97%D7%91%D7%a8%D7%aa%D7%99%D7%aa-2/')}
+                  onClick={() => onNavigateToPage('course/%D7%97%D7%98%D7%91/%D7%9E%D7%A2%D7%95%D7%A8%D7%91%D7%95%D7%AA-%D7%97%D7%91%D7%A8%D7%AA%D7%99-%D7%97%D7%91%D7%a8%D7%aa%D7%99%D7%aa-2/')}
                   className="group p-5 rounded-2xl bg-[#0b1324] hover:bg-[#101b33] border border-school-line/60 hover:border-pink-400/60 shadow-lg transition-all duration-300 hover:-translate-y-1 cursor-pointer flex flex-col justify-between"
                 >
                   <div className="space-y-3 text-right">

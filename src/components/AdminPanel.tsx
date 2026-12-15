@@ -102,7 +102,7 @@ import { SITE_THEMES, DESIGN_TRENDS, THEME_PICKER_ENABLED } from '../data/themes
 import { getQuickLinks, saveQuickLink, deleteQuickLink } from '../data/quickLinks';
 import { TeacherAvatar } from './TeacherAvatar';
 import { compressImage } from '../utils/imageCompressor';
-import { STAFF_PERMISSIONS, StaffPermissions, getPermissionsForEmail, getPermissionsForRoleText, ENGLISH_PAGE_KEY } from '../data/permissions';
+import { STAFF_PERMISSIONS, StaffPermissions, getPermissionsForEmail, getPermissionsForRoleText, ENGLISH_PAGE_KEY, TZOMCHIM_PAGE_KEY } from '../data/permissions';
 
 // Initial default editors
 const DEFAULT_EDITORS = [
@@ -519,6 +519,15 @@ export default function AdminPanel({ onClose, onNavigateToPage, activeTheme, onT
     const isCoordinator = r.includes('רכז') || r.includes('רכזת') || r.includes('מוביל') || r.includes('מובילת') || r.includes('ראש צוות');
     const isOrly = r.includes('אורלי רז') || (r.includes('יב') && (r.includes('רכז') || r.includes('רכזת')));
     return (hasEnglish && isCoordinator) || isOrly;
+  };
+
+  // A staff member who may edit the Tzomchim Ladaat page (the permissions table says so)
+  const isTzomchimEditor = (role: string) => {
+    const p = permsForRole(role);
+    if (p) {
+      return p.pages.includes(TZOMCHIM_PAGE_KEY);
+    }
+    return false;
   };
 
   const isTikshuvCoordinator = (role?: string, email?: string) => {
@@ -1091,6 +1100,8 @@ export default function AdminPanel({ onClose, onNavigateToPage, activeTheme, onT
       } else if (isEnglishCoordinator(effectiveRole)) {
         setActiveTab('pages');
         setSearchPageQuery('אנגלית');
+      } else if (isTzomchimEditor(effectiveRole)) {
+        setActiveTab('pages');
       } else if (isMajorCoordinator(effectiveRole)) {
         setActiveTab('majors');
       } else {
@@ -1104,6 +1115,15 @@ export default function AdminPanel({ onClose, onNavigateToPage, activeTheme, onT
     if (activeTab === 'pages' && isEnglishCoordinator(effectiveRole) && !isFullSiteAdmin(effectiveRole)) {
       if (!selectedPageKey || !selectedPageKey.includes('english')) {
         handleSelectPage('course/english-department');
+      }
+    }
+  }, [activeTab, effectiveRole, selectedPageKey]);
+
+  // Auto-select the Tzomchim Ladaat page when its editor opens the pages tab
+  useEffect(() => {
+    if (activeTab === 'pages' && isTzomchimEditor(effectiveRole) && !isFullSiteAdmin(effectiveRole)) {
+      if (selectedPageKey !== TZOMCHIM_PAGE_KEY) {
+        handleSelectPage(TZOMCHIM_PAGE_KEY);
       }
     }
   }, [activeTab, effectiveRole, selectedPageKey]);
@@ -1459,6 +1479,8 @@ export default function AdminPanel({ onClose, onNavigateToPage, activeTheme, onT
     } else if (isMajorCoordinator(userRole)) {
       setActiveTab('majors');
     } else if (isEnglishCoordinator(userRole)) {
+      setActiveTab('pages');
+    } else if (isTzomchimEditor(userRole)) {
       setActiveTab('pages');
     } else {
       setActiveTab('my-profile');
@@ -2942,6 +2964,8 @@ export default function AdminPanel({ onClose, onNavigateToPage, activeTheme, onT
                             setActiveTab('majors');
                           } else if (isEnglishCoordinator(targetRole)) {
                             setActiveTab('pages');
+                          } else if (isTzomchimEditor(targetRole)) {
+                            setActiveTab('pages');
                           } else {
                             setActiveTab('my-profile');
                           }
@@ -2967,6 +2991,9 @@ export default function AdminPanel({ onClose, onNavigateToPage, activeTheme, onT
                             p.majors.forEach(m => parts.push(`מגמה: ${m.replace('major-', '')}`));
                             if (p.pages.includes(ENGLISH_PAGE_KEY)) {
                               parts.push('אנגלית');
+                            }
+                            if (p.pages.includes(TZOMCHIM_PAGE_KEY)) {
+                              parts.push('צומחים לדעת');
                             }
                             const label = `${p.name} - ${parts.join(', ')}`;
                             return <option key={p.name} value={label}>{label}</option>;
@@ -3415,6 +3442,31 @@ export default function AdminPanel({ onClose, onNavigateToPage, activeTheme, onT
                         </button>
                       )}
 
+                      {/* Tzomchim Ladaat page editor Tab */}
+                      {isTzomchimEditor(effectiveRole) && (
+                        <button 
+                          onClick={() => { 
+                            setActiveTab('pages'); 
+                            setSearchPageQuery('');
+                            handleSelectPage(TZOMCHIM_PAGE_KEY);
+                            setEditingNewsIdx(null); 
+                          }}
+                          className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all ${
+                            activeTab === 'pages' 
+                              ? 'bg-emerald-500/15 text-white border border-emerald-500/30 shadow-sm' 
+                              : 'text-school-muted hover:text-white hover:bg-white/5 border border-transparent'
+                          }`}
+                        >
+                          <span className="flex items-center gap-2">
+                            <Globe className="w-4 h-4 text-emerald-400" />
+                            <span>ניהול דף צומחים לדעת</span>
+                          </span>
+                          <span className="text-[9px] bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded-full font-bold font-mono">
+                            דף
+                          </span>
+                        </button>
+                      )}
+
                       {/* Major Coordinator Tab */}
                       {isMajorCoordinator(effectiveRole) && (
                         <button 
@@ -3435,7 +3487,7 @@ export default function AdminPanel({ onClose, onNavigateToPage, activeTheme, onT
                         </button>
                       )}
 
-                      {!isJuniorHighDirector(effectiveRole) && !isGradeCoordinator(effectiveRole) && !isCounselor(effectiveRole) && !isEnglishCoordinator(effectiveRole) && !isMajorCoordinator(effectiveRole) && !isTikshuvCoordinator(effectiveRole, currentUser?.email) && (
+                      {!isJuniorHighDirector(effectiveRole) && !isGradeCoordinator(effectiveRole) && !isCounselor(effectiveRole) && !isEnglishCoordinator(effectiveRole) && !isTzomchimEditor(effectiveRole) && !isMajorCoordinator(effectiveRole) && !isTikshuvCoordinator(effectiveRole, currentUser?.email) && (
                         <div className="p-3 bg-school-cyan/5 border border-school-cyan/20 rounded-xl text-school-muted text-[11px] leading-relaxed">
                           <span className="text-school-cyan font-bold block mb-0.5">הרשאת מורה:</span>
                           חשבונך מוגדר להרשאת עריכת הפרופיל האישי שלך בלבד.
@@ -3776,7 +3828,7 @@ export default function AdminPanel({ onClose, onNavigateToPage, activeTheme, onT
               )}
 
               {/* 1. PAGES EDITING WORKSPACE */}
-              {activeTab === 'pages' && (isFullSiteAdmin(effectiveRole) || isJuniorHighDirector(effectiveRole) || isEnglishCoordinator(effectiveRole)) && (
+              {activeTab === 'pages' && (isFullSiteAdmin(effectiveRole) || isJuniorHighDirector(effectiveRole) || isEnglishCoordinator(effectiveRole) || isTzomchimEditor(effectiveRole)) && (
                 <div className="space-y-6">
                   
                   {/* Dedicated Header Banner for Junior High Director */}

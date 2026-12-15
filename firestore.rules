@@ -117,6 +117,7 @@ service cloud.firestore {
         'course%2F%25d7%2597%25d7%2598%25d7%25a2-2%2F%25d7%2590%25d7%2591%25d7%2590-%25d7%25a9%25d7%259b%25d7%2591%25d7%25aa-%25d7%2599%25d7%2590': {'key': 'course/%d7%97%d7%98%d7%a2-2/%d7%90%d7%91%d7%90-%d7%a9%d7%9b%d7%91%d7%aa-%d7%99%d7%90', 'emails': ['nirmalka6@gmail.com']},
         'course%2F%25d7%2597%25d7%2598%25d7%25a2-2%2F%25d7%25a9%25d7%259b%25d7%2591%25d7%25aa-%25d7%2599%25d7%2591': {'key': 'course/%d7%97%d7%98%d7%a2-2/%d7%a9%d7%9b%d7%91%d7%aa-%d7%99%d7%91', 'emails': ['1002641566@taded.org.il', 'orly.raz.1010@gmail.com']},
         'course%2Fenglish-department': {'key': 'course/english-department', 'emails': ['1002641566@taded.org.il', 'orly.raz.1010@gmail.com']},
+        'course%2Ftzomchim-ladaat': {'key': 'course/tzomchim-ladaat', 'emails': ['1002361946@taded.org.il']},
         'course%2Fcounseling%2Fgrade-7': {'key': 'course/counseling/grade-7', 'emails': ['1002209480@taded.org.il', '1004148827@taded.org.il']},
         'course%2Fcounseling%2Fgrade-8': {'key': 'course/counseling/grade-8', 'emails': ['1002153760@taded.org.il']},
         'course%2Fcounseling%2Fgrade-9': {'key': 'course/counseling/grade-9', 'emails': ['1002084284@taded.org.il']},

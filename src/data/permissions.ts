@@ -14,6 +14,7 @@ export interface StaffPermissions {
 }
 
 export const ENGLISH_PAGE_KEY = 'course/english-department';
+export const TZOMCHIM_PAGE_KEY = 'course/tzomchim-ladaat';
 
 export const STAFF_PERMISSIONS: StaffPermissions[] = [
   // Major coordinators (names from each major page)
@@ -38,6 +39,9 @@ export const STAFF_PERMISSIONS: StaffPermissions[] = [
   { name: 'נדב גורן', emails: ['1002185618@taded.org.il'], majors: [], grades: ['ט'], counselorGrades: [], pages: [] },
   { name: 'ניר מלכה', emails: ['nirmalka6@gmail.com'], majors: [], grades: ['יא'], counselorGrades: [], pages: [] },
   { name: 'אורלי רז', emails: ['1002641566@taded.org.il', 'orly.raz.1010@gmail.com'], majors: [], grades: ['יב'], counselorGrades: [], pages: [ENGLISH_PAGE_KEY] },
+
+  // Page coordinators
+  { name: 'ירון אלנר', emails: ['1002361946@taded.org.il'], majors: [], grades: [], counselorGrades: [], pages: [TZOMCHIM_PAGE_KEY] },
 
   // Grade counselors
   { name: 'ענבל ממן', emails: ['1002209480@taded.org.il'], majors: [], grades: [], counselorGrades: ['ז'], pages: [] },

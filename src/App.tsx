@@ -791,8 +791,8 @@ export default function App() {
       t: "חינוך חברתי",
       url: "course/%d7%97%d7%99%d7%a0%d7%95%d7%9a-%d7%97%d7%91%d7%a8%d7%aa%d7%99/",
       sub: [
-        { t: "מרכז חינוך חברתי וערכי 🤝", url: "course/%d7%97%d7%99%d7%a0%d7%95%d7%9a-%d7%97%d7%91%d7%a8%d7%aa%d7%99/" },
-        { t: "חינוך חברתי חט״ב", url: "course/%d7%97%d7%98%d7%91/%d7%97%d7%99%d7%a0%d7%95%d7%9a-%d7%97%d7%91%d7%a8%d7%aa%d7%99-%d7%97%d7%98%d7%91/" },
+        { t: "חינוך חברתי וערכי תיכון 🤝", url: "course/%d7%97%d7%99%d7%a0%d7%95%d7%9a-%d7%97%d7%91%d7%a8%d7%aa%d7%99/" },
+        { t: "חינוך חברתי וערכי חט״ב", url: "course/%d7%97%d7%98%d7%91/%d7%97%d7%99%d7%a0%d7%95%d7%9a-%d7%97%d7%91%d7%a8%d7%aa%d7%99-%d7%97%d7%98%d7%91/" },
         { t: "מעורבות חברתית והתנדבות", url: "course/%D7%97%D7%98%D7%91/%D7%9E%D7%A2%D7%95%D7%A8%D7%91%D7%95%D7%AA-%D7%97%D7%91%D7%A8%D7%AA%D7%99-%D7%97%D7%91%D7%a8%D7%aa%D7%99%D7%AA-2/" },
         { t: "מיזם נופלי העיר פתח תקווה", url: "course/%d7%9e%d7%99%d7%96%d7%9d-%d7%a0%d7%95%d7%a4%d7%9c%d7%99-%d7%94%d7%a2%d7%99%d7%a8-%d7%a4%d7%aa%d7%97-%d7%aa%d7%a7%d7%95%d7%95%d7%94/" }
       ]
@@ -821,7 +821,7 @@ export default function App() {
       sub: [
         { isHeader: true, t: "חטיבת נעורים" },
         { t: "שכבה ז׳ (מחזור ז׳)", url: "course/%d7%97%d7%98%d7%91/%d7%a9%d7%9b%d7%91%d7%aa-%d7%96-%d7%94%d7%a6%d7%a2%d7%93-%d7%94%d7%a8%d7%90%d7%a9%d7%95%d7%9f-%d7%91%d7%93%d7%a8%d7%9a-%d7%94%d7%97%d7%93%d7%a9%d7%94/" },
-        { t: "שכבה ח׳ (מחזור ח׳)", url: "course/%d7%97%d7%98%d7%91/%d7%a9%d7%9b%d7%91%d7%aa-%d7%97-%d7%a6%d7%9e%d7%99%d7%97%d7%94-%d7%95%d7%94%d7%a2%d7%9e%d7%a7%d7%94-%d7%9e%d7%92%d7%9c%d7%99%d7%9d-%d7%90%d7%aa-%d7%94%d7%9b%d7%95%d7%97%d7%95%aa-%d7%a9/" },
+        { t: "שכבה ח׳ (מחזור ח׳)", url: "course/%d7%97%d7%98%d7%91/%d7%a9%d7%9b%d7%91%d7%aa-%d7%97-%d7%a6%d7%9e%d7%99%d7%97%d7%94-%d7%95%d7%94%d7%a2%d7%9e%d7%a7%d7%94-%d7%9e%d7%92%d7%9c%d7%99%d7%9d-%d7%90%d7%aa-%d7%94%d7%9b%d7%95%d7%97%d7%95%d7%aa-%d7%a9/" },
         { t: "שכבה ט׳ (מחזור ט׳)", url: "course/%d7%97%d7%98%d7%91/%d7%a9%d7%9b%d7%91%d7%aa-%d7%98-%d7%91%d7%97%d7%99%d7%a8%d7%95%d7%aa-%d7%a2%d7%a6%d7%9e%d7%90%d7%95%d7%aa-%d7%95%d7%90%d7%97%d7%a8%d7%99%d7%95%d7%aa/" },
         { isHeader: true, t: "חטיבה עליונה" },
         { t: "שכבה י׳ (מחזור י׳)", url: "course/%d7%97%d7%98%d7%a2-2/%d7%a4%d7%95%d7%a1%d7%98-%d7%90%d7%91%d7%90-%d7%a9%d7%9b%d7%91%d7%aa-%d7%99/" },
@@ -845,7 +845,7 @@ export default function App() {
   // Quick external helpful links from school
   const EXTERNAL_LINKS = [
     { t: "טפסים ואישורים", url: "course/%d7%98%d7%a4%d7%a1%d7%99-%d7%a8%d7%99%d7%a9%d7%95%d7%9d/" },
-    { t: "חוברת מגמות תשפ\"ז", url: "course/%d7%97%d7%95%d7%91%d7%a8%d7%aa-%d7%9e%d7%92%d7%9e%d7%95%d7%aa-%d7%aa%d7%a9%d7%a4%d7%95/" },
+    { t: "חוברת מגמות תשפ\"ז", tab: "majors" },
     { t: "השאלת ספרים תשפ\"ז", url: "course/%d7%a4%d7%a8%d7%95%d7%99%d7%a7%d7%98-%d7%94%d7%a9%d7%90%d7%9c%d7%aa-%d7%a1%d7%a4%d7%a8%d7%99%d7%9d-%d7%aa%d7%a9%d7%a4%d7%95/" },
     { t: "מיזם נופלי העיר פתח תקווה", url: "course/%d7%9e%d7%99%d7%96%d7%9d-%d7%a0%d7%95%d7%a4%d7%9c%d7%99-%d7%94%d7%a2%d7%99%d7%a8-%d7%a4%d7%aa%d7%97-%d7%aa%d7%a7%d7%95%d7%95%d7%94/" },
     { t: "מידעון מחצית", url: "course/%d7%9e%d7%99%d7%93%d7%a2%d7%95%d7%9f-%d7%9e%d7%97%d7%a6%d7%99%d7%aa-%d7%90-%d7%aa%d7%a9%d7%a4%d7%94/" },
@@ -890,7 +890,7 @@ export default function App() {
       window.location.hash = item.tab;
       if (item.anchor) {
         setTimeout(() => {
-          const el = document.getElementById(item.anchor);
+          const el = document.getElementById(item.anchor) || document.getElementById(item.anchor + '-section');
           if (el) el.scrollIntoView({ behavior: 'smooth' });
         }, 100);
       }
@@ -903,7 +903,8 @@ export default function App() {
         setSelectedInternalPageUrl(null);
       }
       setTimeout(() => {
-        const el = document.getElementById(item.anchor || 'grades');
+        const anchorId = item.anchor || 'grades';
+        const el = document.getElementById(anchorId) || document.getElementById(anchorId + '-section');
         if (el) el.scrollIntoView({ behavior: 'smooth' });
       }, 100);
     }
@@ -1323,6 +1324,12 @@ export default function App() {
             activeTheme === 'edu-playful-light' ? (
               <EduVibrantHomePage
                 onNavigateToPage={(url) => {
+                  if (url === 'majors') {
+                    setSelectedInternalPageUrl(null);
+                    setActiveTab('majors');
+                    window.location.hash = 'majors';
+                    return;
+                  }
                   setSelectedInternalPageUrl(url);
                   setActiveTab('internal-page');
                 }}
