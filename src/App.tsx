@@ -552,15 +552,21 @@ export default function App() {
     };
   }, []);
 
+  // The tab that was open before the current one. On the very first run it is empty, so a link that opens a page
+  // directly is not overwritten with #home before the route sync above has had time to open that page.
+  const previousTabRef = useRef<string | null>(null);
+
   // Keep the address bar in step with the page that is open, so every page has its own link
   useEffect(() => {
     const currentHash = window.location.hash.replace(/^#/, '');
+    const previousTab = previousTabRef.current;
+    previousTabRef.current = activeTab;
     let wantedHash = '';
     if (activeTab === 'internal-page' && selectedInternalPageUrl && selectedInternalPageUrl !== 'home-page-1') {
       wantedHash = selectedInternalPageUrl;
     } else if (activeTab === 'major-page' && selectedMajorId) {
       wantedHash = 'major-' + selectedMajorId;
-    } else if (activeTab === 'home' && (currentHash.startsWith('course/') || currentHash.startsWith('major-'))) {
+    } else if (activeTab === 'home' && previousTab !== null && previousTab !== 'home' && (currentHash.startsWith('course/') || currentHash.startsWith('major-'))) {
       wantedHash = 'home';
     }
     if (wantedHash !== '' && wantedHash !== currentHash) {
