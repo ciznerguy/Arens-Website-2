@@ -25,7 +25,7 @@ const table = permSrc
   .split("\n")
   .map(l => l.trim())
   .filter(l => l.startsWith("{ name:"))
-  .map(l => new Function("ENGLISH_PAGE_KEY", "TZOMCHIM_PAGE_KEY", "return (" + l.replace(/,$/, "") + ");")(ENGLISH_PAGE_KEY, TZOMCHIM_PAGE_KEY));
+  .map(l => new Function("ENGLISH_PAGE_KEY", "TZOMCHIM_PAGE_KEY", "CIVICS_PAGE_KEY", "MATH_PAGE_KEY", "BIBLE_PAGE_KEY", "return (" + l.replace(/,$/, "") + ");")(ENGLISH_PAGE_KEY, TZOMCHIM_PAGE_KEY, "course/learning/civics", "course/learning/math", "course/learning/bible"));
 const person = name => {
   const p = table.find(r => r.name === name);
   if (!p) throw new Error("not in permissions table: " + name);

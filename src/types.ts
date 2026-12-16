@@ -73,6 +73,7 @@ export interface InternalPage {
   imageUrl?: string;
   imagePosition?: string;
   icon?: string;
+  featuredPages?: string[];
   content: string[];
   audience?: 'students' | 'parents' | 'teachers' | 'all' | 'תלמידים' | 'הורים' | 'מורים' | 'כללי';
   divisionScope?: 'junior' | 'high' | 'both' | 'נעורים' | 'עליונה' | 'שתי החטיבות';

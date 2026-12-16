@@ -31,6 +31,7 @@ import {
   Instagram,
   Youtube
 } from 'lucide-react';
+import { LearningSpacesSection } from './LearningSpaces';
 import { SchoolMajor, StaffMember } from '../types';
 import { NewsArticle } from '../data';
 import { allTeachersList } from '../data/teachersList';
@@ -411,6 +412,14 @@ export default function EduVibrantHomePage({
           </div>
         </section>
       )}
+
+      {/* ============================================================== */}
+      {/* LEARNING SPACES (מרחבי למידה) */}
+      {/* ============================================================== */}
+      <LearningSpacesSection
+        onExploreAll={() => { window.location.hash = 'learning-spaces'; }}
+        onSelect={(key) => { window.location.hash = key; }}
+      />
 
       {/* ============================================================== */}
       {/* 5. EDUCATIONAL PILLARS (עמודי התווך של בית הספר)                */}

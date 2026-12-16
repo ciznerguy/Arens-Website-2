@@ -1,4 +1,5 @@
 import React from 'react';
+import { HubGroups, HubGroup, pageItem } from './HubGroups';
 import { 
   ArrowRight, 
   Footprints, 
@@ -10,6 +11,7 @@ import {
   Sparkles, 
   HeartHandshake, 
   Heart, 
+  Users, 
   Compass,
   BookOpen
 } from 'lucide-react';
@@ -204,58 +206,59 @@ export const JuniorHighCards: React.FC<JuniorHighCardsProps> = ({ onNavigateToPa
     }
   ];
 
-  return (
-    <div className="pt-2">
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        {allJuniorItems.map((item: any, idx) => {
-          const Icon = item.icon;
-          return (
-            <div
-              key={idx}
-              onClick={() => onNavigateToPage(item.url)}
-              className={`group rounded-2xl bg-[#0b1324] hover:bg-[#101b33] border border-school-line/60 ${item.accentBorder} shadow-lg transition-all duration-300 hover:-translate-y-1 cursor-pointer flex flex-col justify-between overflow-hidden`}
-            >
-              {item.image && (
-                <div className="relative h-36 w-full overflow-hidden bg-school-panel2">
-                  <img 
-                    src={item.image} 
-                    alt={item.title} 
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0b1324] via-transparent to-transparent" />
-                </div>
-              )}
-              <div className="p-5 space-y-3 text-right flex-1 flex flex-col justify-between">
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <div className={`w-10 h-10 rounded-xl ${item.iconBg} flex items-center justify-center font-black group-hover:scale-110 transition-transform`}>
-                      <Icon className="w-5 h-5" />
-                    </div>
-                    <span className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full border ${item.badgeColor}`}>
-                      {item.badge}
-                    </span>
-                  </div>
-                  <div>
-                    <h5 className={`font-black text-sm md:text-base text-white ${item.textColor} transition-colors`}>
-                      {item.title}
-                    </h5>
-                    <p className="text-xs text-school-muted font-medium mt-0.5">
-                      {item.subtitle}
-                    </p>
-                  </div>
-                  <p className="text-xs text-school-muted/80 leading-relaxed line-clamp-2">
-                    {item.desc}
-                  </p>
-                </div>
-                <div className="pt-4 mt-2 border-t border-white/5 flex items-center justify-between text-xs font-bold text-school-cyan group-hover:text-cyan-300">
-                  <span>צפייה בתוכן המלא</span>
-                  <ArrowRight className="w-4 h-4 -scale-x-100 group-hover:translate-x-1 transition-transform" />
-                </div>
-              </div>
-            </div>
-          );
-        })}
-      </div>
-    </div>
-  );
+  const byTitle = (start: string) => allJuniorItems.find((it: any) => it.title.startsWith(start));
+  const mergedEngagement: any = byTitle('מעורבות חברתית');
+  if (mergedEngagement) {
+    mergedEngagement.title = 'מעורבות חברתית והתנדבות בחטיבה';
+  }
+
+  const groups: HubGroup[] = [
+    {
+      title: 'שכבות ז׳, ח׳, ט׳',
+      items: [byTitle("שכבת ז'"), byTitle("שכבת ח'"), byTitle("שכבת ט'")] as any
+    },
+    {
+      title: 'חינוך חברתי וערכי בחטיבה',
+      items: [
+        byTitle('חינוך חברתי וערכי חט'),
+        mergedEngagement,
+        pageItem('course/junior/student-council', 'מועצת תלמידים', 'cyan', Users),
+        pageItem('course/junior/dubonei-hachlama', "שכבת ח'", 'pink', HeartHandshake),
+        pageItem('course/junior/or-unetina-hanukkah', 'מועצת התלמידים', 'amber', Heart),
+        byTitle('חודש הסובלנות'),
+        byTitle('סדנת תקשורת'),
+        byTitle('יום הזיכרון ליצחק')
+      ] as any
+    },
+    {
+      title: 'מסלולים ופרויקטים ייחודיים',
+      items: [
+        byTitle('הכיתה המדעית'),
+        byTitle('כיתה אולימפית'),
+        byTitle('אקדמיית הכדורסל'),
+        byTitle('שישי אישי'),
+        byTitle('פרויקט המנטורינג'),
+        byTitle('המסעאו')
+      ] as any
+    },
+    {
+      title: 'ייעוץ ורווחת התלמיד',
+      items: [
+        pageItem('course/%d7%99%d7%a2%d7%95%d7%a5/', 'ייעוץ', 'emerald', Heart),
+        pageItem('course/counseling/grade-7', "שכבה ז'", 'emerald', Heart),
+        pageItem('course/counseling/grade-8', "שכבה ח'", 'emerald', Heart),
+        pageItem('course/counseling/grade-9', "שכבה ט'", 'emerald', Heart)
+      ] as any
+    },
+    {
+      title: 'מידע ושירותים',
+      items: [
+        pageItem('course/%d7%93%d7%91%d7%a8-%d7%9e%d7%a0%d7%94%d7%9c-%d7%97%d7%98%d7%91%d7%aa-%d7%94%d7%a0%d7%a2%d7%95%d7%a8%d7%99%d7%9d/', 'דבר המנהל', 'indigo', Award),
+        pageItem('course/payments-junior', 'להורים', 'violet', BookOpen),
+        byTitle('עבודות קיץ')
+      ] as any
+    }
+  ];
+
+  return <HubGroups groups={groups} onNavigateToPage={onNavigateToPage} />;
 };

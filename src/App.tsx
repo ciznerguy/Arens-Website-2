@@ -73,6 +73,7 @@ import { TikshuvPortal } from './components/TikshuvPortal';
 import { TeacherGuideWalkthrough } from './components/TeacherGuideWalkthrough';
 import { MajorsExplorer } from './components/MajorsExplorer';
 import { HomepageMajorsSection } from './components/HomepageMajorsSection';
+import { LearningSpacesSection, LearningSpacesExplorer } from './components/LearningSpaces';
 import { MajorDedicatedPage } from './components/MajorDedicatedPage';
 import { NewsletterViewer } from './components/NewsletterViewer';
 import EduVibrantHomePage from './components/EduVibrantHomePage';
@@ -501,6 +502,9 @@ export default function App() {
           setSelectedMajorId(mId);
           setActiveTab('major-page');
           setSelectedInternalPageUrl(null);
+        } else if (hash === 'learning-spaces' || pageParam === 'learning-spaces') {
+          setActiveTab('learning-spaces');
+          setSelectedInternalPageUrl(null);
         } else if (hash === 'majors' || pageParam === 'majors') {
           setActiveTab('majors');
           setSelectedInternalPageUrl(null);
@@ -512,7 +516,15 @@ export default function App() {
             setActiveTab('newsletter');
             setSelectedInternalPageUrl(null);
           } else {
-            setSelectedInternalPageUrl(hash);
+            // Some pages are stored without the "course/" prefix (for example students-junior); open them by their own key
+            let routeKey = hash;
+            if (!getInternalPage(hash)) {
+              const unprefixed = hash.replace(/^course\//, '').replace(/\/+$/, '');
+              if (getInternalPage(unprefixed)) {
+                routeKey = unprefixed;
+              }
+            }
+            setSelectedInternalPageUrl(routeKey);
             setActiveTab('internal-page');
           }
         } else if (hash === 'contact') {
@@ -531,7 +543,11 @@ export default function App() {
 
           const pageMatch = getInternalPage(decoded) || getInternalPage(rawClean) || getInternalPage(`course/${decoded}`) || getInternalPage(`course/${rawClean}`);
           if (pageMatch) {
-            setSelectedInternalPageUrl(`course/${rawClean}/`);
+            if (getInternalPage(decoded) || getInternalPage(rawClean)) {
+              setSelectedInternalPageUrl(rawClean);
+            } else {
+              setSelectedInternalPageUrl(`course/${rawClean}/`);
+            }
             setActiveTab('internal-page');
           } else {
             setActiveTab('home');
@@ -764,11 +780,11 @@ export default function App() {
         { t: "שכבה יב׳ (מחזור יב׳)", url: "course/%d7%97%d7%98%d7%a2-2/%d7%a9%d7%9b%d7%91%d7%aa-%d7%99%d7%91/" },
         { isHeader: true, t: "תוכניות וטקסים בחט״ע" },
         { t: "סמינר דמוקרטיה ויום רבין 🕯️", url: "course/high-school/rabin-memorial-ceremony" },
-        { t: "הכנה לצה״ל", url: "course/idf-preparation" },
         { isHeader: true, t: "שירותים להורים" },
         { t: "תשלומי הורים חטיבה עליונה", url: "course/%d7%aa%d7%a9%d7%9c%d7%95%d7%9e%d7%99-%d7%94%d7%95%d7%a8%d7%99%d7%9d-%d7%97%d7%98%d7%99%d7%91%d7%94-%d7%a2%d7%9c%d7%99%d7%95%d7%a0%d7%94/" },
         { isHeader: true, t: "אקדמיה ומגמות" },
         { t: "חוברת מגמות תשפ״ז 📚", tab: "majors" },
+        { t: "מרחבי למידה 📘", tab: "learning-spaces" },
         { t: "מרחב צומחים לדעת בתיכון", url: "course/tzomchim-ladaat" }
       ]
     },
@@ -793,7 +809,10 @@ export default function App() {
       sub: [
         { t: "חינוך חברתי וערכי תיכון 🤝", url: "course/%d7%97%d7%99%d7%a0%d7%95%d7%9a-%d7%97%d7%91%d7%a8%d7%aa%d7%99/" },
         { t: "חינוך חברתי וערכי חט״ב", url: "course/%d7%97%d7%98%d7%91/%d7%97%d7%99%d7%a0%d7%95%d7%9a-%d7%97%d7%91%d7%a8%d7%aa%d7%99-%d7%97%d7%98%d7%91/" },
-        { t: "מעורבות חברתית והתנדבות", url: "course/%D7%97%D7%98%D7%91/%D7%9E%D7%A2%D7%95%D7%A8%D7%91%D7%95%D7%AA-%D7%97%D7%91%D7%A8%D7%AA%D7%99-%D7%97%D7%91%D7%a8%D7%aa%D7%99%D7%AA-2/" },
+        { t: "מעורבות חברתית והתנדבות בחטיבה", url: "course/%D7%97%D7%98%D7%91/%D7%9E%D7%A2%D7%95%D7%A8%D7%91%D7%95%D7%AA-%D7%97%D7%91%D7%A8%D7%AA%D7%99-%D7%97%D7%91%D7%A8%D7%AA%D7%99%D7%AA-2/" },
+        { t: "מעורבות חברתית והתנדבות בתיכון", url: "course/high-school/community-engagement" },
+        { t: "מועצת תלמידים חטיבה", url: "course/junior/student-council" },
+        { t: "הכנה לצה״ל", url: "course/idf-preparation" },
         { t: "מיזם נופלי העיר פתח תקווה", url: "course/%d7%9e%d7%99%d7%96%d7%9d-%d7%a0%d7%95%d7%a4%d7%9c%d7%99-%d7%94%d7%a2%d7%99%d7%a8-%d7%a4%d7%aa%d7%97-%d7%aa%d7%a7%d7%95%d7%95%d7%94/" }
       ]
     },
@@ -846,6 +865,7 @@ export default function App() {
   const EXTERNAL_LINKS = [
     { t: "טפסים ואישורים", url: "course/%d7%98%d7%a4%d7%a1%d7%99-%d7%a8%d7%99%d7%a9%d7%95%d7%9d/" },
     { t: "חוברת מגמות תשפ\"ז", tab: "majors" },
+    { t: "מרחבי למידה 📘", tab: "learning-spaces" },
     { t: "השאלת ספרים תשפ\"ז", url: "course/%d7%a4%d7%a8%d7%95%d7%99%d7%a7%d7%98-%d7%94%d7%a9%d7%90%d7%9c%d7%aa-%d7%a1%d7%a4%d7%a8%d7%99%d7%9d-%d7%aa%d7%a9%d7%a4%d7%95/" },
     { t: "מיזם נופלי העיר פתח תקווה", url: "course/%d7%9e%d7%99%d7%96%d7%9d-%d7%a0%d7%95%d7%a4%d7%9c%d7%99-%d7%94%d7%a2%d7%99%d7%a8-%d7%a4%d7%aa%d7%97-%d7%aa%d7%a7%d7%95%d7%95%d7%94/" },
     { t: "מידעון מחצית", url: "course/%d7%9e%d7%99%d7%93%d7%a2%d7%95%d7%9f-%d7%9e%d7%97%d7%a6%d7%99%d7%aa-%d7%90-%d7%aa%d7%a9%d7%a4%d7%94/" },
@@ -866,6 +886,10 @@ export default function App() {
       setSelectedInternalPageUrl('home-page-1');
       setActiveTab('home-page-1');
       window.location.hash = 'home-page-1';
+    } else if (item.tab === 'learning-spaces') {
+      setSelectedInternalPageUrl(null);
+      setActiveTab('learning-spaces');
+      window.location.hash = 'learning-spaces';
     } else if (item.tab === 'majors' || item.url === 'majors') {
       setSelectedInternalPageUrl(null);
       setActiveTab('majors');
@@ -1543,6 +1567,15 @@ export default function App() {
                 </div>
               </section>
 
+              <section className="py-16 border-t border-school-line/30">
+                <div className="max-w-7xl mx-auto px-4 md:px-8">
+                  <LearningSpacesSection
+                    onExploreAll={() => { window.location.hash = 'learning-spaces'; }}
+                    onSelect={(key) => { window.location.hash = key; }}
+                  />
+                </div>
+              </section>
+
               {/* STAFF SECTION */}
               <section id="staff" className="py-24 border-t border-school-line/30 bg-school-bg relative overflow-hidden">
                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_50%,rgba(34,211,238,0.03),transparent_60%)] pointer-events-none" />
@@ -1738,6 +1771,25 @@ export default function App() {
                 </div>
               </div>
 
+            </motion.div>
+          )}
+
+          {/* TAB: LEARNING SPACES */}
+          {activeTab === 'learning-spaces' && (
+            <motion.div
+              key="learning-spaces-tab"
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0 }}
+              className="max-w-6xl mx-auto px-4 py-8 space-y-6 text-right"
+            >
+              <LearningSpacesExplorer
+                onSelect={(key) => { window.location.hash = key; }}
+                onBack={() => {
+                  setActiveTab('home');
+                  window.location.hash = 'home';
+                }}
+              />
             </motion.div>
           )}
 

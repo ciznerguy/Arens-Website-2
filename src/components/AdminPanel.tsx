@@ -103,6 +103,7 @@ import { getQuickLinks, saveQuickLink, deleteQuickLink } from '../data/quickLink
 import { TeacherAvatar } from './TeacherAvatar';
 import { compressImage } from '../utils/imageCompressor';
 import { STAFF_PERMISSIONS, StaffPermissions, getPermissionsForEmail, getPermissionsForRoleText, ENGLISH_PAGE_KEY, TZOMCHIM_PAGE_KEY } from '../data/permissions';
+import { LEARNING_SPACES } from '../data/learningSpaces';
 
 // Initial default editors
 const DEFAULT_EDITORS = [
@@ -521,13 +522,22 @@ export default function AdminPanel({ onClose, onNavigateToPage, activeTheme, onT
     return (hasEnglish && isCoordinator) || isOrly;
   };
 
-  // A staff member who may edit the Tzomchim Ladaat page (the permissions table says so)
-  const isTzomchimEditor = (role: string) => {
+  // Pages edited as a single dedicated page: Tzomchim Ladaat and the learning spaces (English has its own screen)
+  const singlePages = [
+    { key: TZOMCHIM_PAGE_KEY, label: 'ניהול דף צומחים לדעת', short: 'צומחים לדעת' },
+    ...LEARNING_SPACES.filter(s => s.key !== ENGLISH_PAGE_KEY).map(s => ({ key: s.key, label: `ניהול מרחב ${s.name}`, short: s.name }))
+  ];
+
+  const getSinglePages = (role: string) => {
     const p = permsForRole(role);
     if (p) {
-      return p.pages.includes(TZOMCHIM_PAGE_KEY);
+      return singlePages.filter(page => p.pages.includes(page.key));
     }
-    return false;
+    return [];
+  };
+
+  const isSinglePageEditor = (role: string) => {
+    return getSinglePages(role).length > 0;
   };
 
   const isTikshuvCoordinator = (role?: string, email?: string) => {
@@ -1100,7 +1110,7 @@ export default function AdminPanel({ onClose, onNavigateToPage, activeTheme, onT
       } else if (isEnglishCoordinator(effectiveRole)) {
         setActiveTab('pages');
         setSearchPageQuery('אנגלית');
-      } else if (isTzomchimEditor(effectiveRole)) {
+      } else if (isSinglePageEditor(effectiveRole)) {
         setActiveTab('pages');
       } else if (isMajorCoordinator(effectiveRole)) {
         setActiveTab('majors');
@@ -1119,11 +1129,12 @@ export default function AdminPanel({ onClose, onNavigateToPage, activeTheme, onT
     }
   }, [activeTab, effectiveRole, selectedPageKey]);
 
-  // Auto-select the Tzomchim Ladaat page when its editor opens the pages tab
+  // Auto-select the dedicated page when its editor opens the pages tab
   useEffect(() => {
-    if (activeTab === 'pages' && isTzomchimEditor(effectiveRole) && !isFullSiteAdmin(effectiveRole)) {
-      if (selectedPageKey !== TZOMCHIM_PAGE_KEY) {
-        handleSelectPage(TZOMCHIM_PAGE_KEY);
+    if (activeTab === 'pages' && isSinglePageEditor(effectiveRole) && !isEnglishCoordinator(effectiveRole) && !isFullSiteAdmin(effectiveRole)) {
+      const own = getSinglePages(effectiveRole);
+      if (!own.some(page => page.key === selectedPageKey)) {
+        handleSelectPage(own[0].key);
       }
     }
   }, [activeTab, effectiveRole, selectedPageKey]);
@@ -1480,7 +1491,7 @@ export default function AdminPanel({ onClose, onNavigateToPage, activeTheme, onT
       setActiveTab('majors');
     } else if (isEnglishCoordinator(userRole)) {
       setActiveTab('pages');
-    } else if (isTzomchimEditor(userRole)) {
+    } else if (isSinglePageEditor(userRole)) {
       setActiveTab('pages');
     } else {
       setActiveTab('my-profile');
@@ -2964,7 +2975,7 @@ export default function AdminPanel({ onClose, onNavigateToPage, activeTheme, onT
                             setActiveTab('majors');
                           } else if (isEnglishCoordinator(targetRole)) {
                             setActiveTab('pages');
-                          } else if (isTzomchimEditor(targetRole)) {
+                          } else if (isSinglePageEditor(targetRole)) {
                             setActiveTab('pages');
                           } else {
                             setActiveTab('my-profile');
@@ -2992,9 +3003,11 @@ export default function AdminPanel({ onClose, onNavigateToPage, activeTheme, onT
                             if (p.pages.includes(ENGLISH_PAGE_KEY)) {
                               parts.push('אנגלית');
                             }
-                            if (p.pages.includes(TZOMCHIM_PAGE_KEY)) {
-                              parts.push('צומחים לדעת');
-                            }
+                            singlePages.forEach(page => {
+                              if (p.pages.includes(page.key)) {
+                                parts.push(page.short);
+                              }
+                            });
                             const label = `${p.name} - ${parts.join(', ')}`;
                             return <option key={p.name} value={label}>{label}</option>;
                           })}
@@ -3442,30 +3455,31 @@ export default function AdminPanel({ onClose, onNavigateToPage, activeTheme, onT
                         </button>
                       )}
 
-                      {/* Tzomchim Ladaat page editor Tab */}
-                      {isTzomchimEditor(effectiveRole) && (
+                      {/* Dedicated single page editor tabs */}
+                      {getSinglePages(effectiveRole).map(own => (
                         <button 
+                          key={own.key}
                           onClick={() => { 
                             setActiveTab('pages'); 
                             setSearchPageQuery('');
-                            handleSelectPage(TZOMCHIM_PAGE_KEY);
+                            handleSelectPage(own.key);
                             setEditingNewsIdx(null); 
                           }}
                           className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all ${
-                            activeTab === 'pages' 
+                            activeTab === 'pages' && selectedPageKey === own.key
                               ? 'bg-emerald-500/15 text-white border border-emerald-500/30 shadow-sm' 
                               : 'text-school-muted hover:text-white hover:bg-white/5 border border-transparent'
                           }`}
                         >
                           <span className="flex items-center gap-2">
                             <Globe className="w-4 h-4 text-emerald-400" />
-                            <span>ניהול דף צומחים לדעת</span>
+                            <span>{own.label}</span>
                           </span>
                           <span className="text-[9px] bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded-full font-bold font-mono">
                             דף
                           </span>
                         </button>
-                      )}
+                      ))}
 
                       {/* Major Coordinator Tab */}
                       {isMajorCoordinator(effectiveRole) && (
@@ -3487,7 +3501,7 @@ export default function AdminPanel({ onClose, onNavigateToPage, activeTheme, onT
                         </button>
                       )}
 
-                      {!isJuniorHighDirector(effectiveRole) && !isGradeCoordinator(effectiveRole) && !isCounselor(effectiveRole) && !isEnglishCoordinator(effectiveRole) && !isTzomchimEditor(effectiveRole) && !isMajorCoordinator(effectiveRole) && !isTikshuvCoordinator(effectiveRole, currentUser?.email) && (
+                      {!isJuniorHighDirector(effectiveRole) && !isGradeCoordinator(effectiveRole) && !isCounselor(effectiveRole) && !isEnglishCoordinator(effectiveRole) && !isSinglePageEditor(effectiveRole) && !isMajorCoordinator(effectiveRole) && !isTikshuvCoordinator(effectiveRole, currentUser?.email) && (
                         <div className="p-3 bg-school-cyan/5 border border-school-cyan/20 rounded-xl text-school-muted text-[11px] leading-relaxed">
                           <span className="text-school-cyan font-bold block mb-0.5">הרשאת מורה:</span>
                           חשבונך מוגדר להרשאת עריכת הפרופיל האישי שלך בלבד.
@@ -3828,7 +3842,7 @@ export default function AdminPanel({ onClose, onNavigateToPage, activeTheme, onT
               )}
 
               {/* 1. PAGES EDITING WORKSPACE */}
-              {activeTab === 'pages' && (isFullSiteAdmin(effectiveRole) || isJuniorHighDirector(effectiveRole) || isEnglishCoordinator(effectiveRole) || isTzomchimEditor(effectiveRole)) && (
+              {activeTab === 'pages' && (isFullSiteAdmin(effectiveRole) || isJuniorHighDirector(effectiveRole) || isEnglishCoordinator(effectiveRole) || isSinglePageEditor(effectiveRole)) && (
                 <div className="space-y-6">
                   
                   {/* Dedicated Header Banner for Junior High Director */}

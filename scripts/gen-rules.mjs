@@ -11,6 +11,9 @@ const pagesSrc = readFileSync(join(root, "src/data/internalPages.ts"), "utf8");
 
 const ENGLISH_PAGE_KEY = /export const ENGLISH_PAGE_KEY = '([^']+)'/.exec(permSrc)[1];
 const TZOMCHIM_PAGE_KEY = /export const TZOMCHIM_PAGE_KEY = '([^']+)'/.exec(permSrc)[1];
+const CIVICS_PAGE_KEY = /export const CIVICS_PAGE_KEY = '([^']+)'/.exec(permSrc)[1];
+const MATH_PAGE_KEY = /export const MATH_PAGE_KEY = '([^']+)'/.exec(permSrc)[1];
+const BIBLE_PAGE_KEY = /export const BIBLE_PAGE_KEY = '([^']+)'/.exec(permSrc)[1];
 
 // Each table row is one line: { name: ..., emails: [...], ... }
 const rows = permSrc
@@ -19,7 +22,7 @@ const rows = permSrc
   .filter(line => line.startsWith("{ name:"))
   .map(line => {
     const obj = line.replace(/,$/, "");
-    return new Function("ENGLISH_PAGE_KEY", "TZOMCHIM_PAGE_KEY", "return (" + obj + ");")(ENGLISH_PAGE_KEY, TZOMCHIM_PAGE_KEY);
+    return new Function("ENGLISH_PAGE_KEY", "TZOMCHIM_PAGE_KEY", "CIVICS_PAGE_KEY", "MATH_PAGE_KEY", "BIBLE_PAGE_KEY", "return (" + obj + ");")(ENGLISH_PAGE_KEY, TZOMCHIM_PAGE_KEY, CIVICS_PAGE_KEY, MATH_PAGE_KEY, BIBLE_PAGE_KEY);
   });
 
 function readKeyMap(constName) {

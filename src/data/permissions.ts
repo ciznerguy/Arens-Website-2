@@ -15,6 +15,9 @@ export interface StaffPermissions {
 
 export const ENGLISH_PAGE_KEY = 'course/english-department';
 export const TZOMCHIM_PAGE_KEY = 'course/tzomchim-ladaat';
+export const CIVICS_PAGE_KEY = 'course/learning/civics';
+export const MATH_PAGE_KEY = 'course/learning/math';
+export const BIBLE_PAGE_KEY = 'course/learning/bible';
 
 export const STAFF_PERMISSIONS: StaffPermissions[] = [
   // Major coordinators (names from each major page)
@@ -37,11 +40,15 @@ export const STAFF_PERMISSIONS: StaffPermissions[] = [
   { name: 'רועי רותם', emails: ['1003361718@taded.org.il'], majors: [], grades: ['ז'], counselorGrades: [], pages: [] },
   { name: 'איריס שחמון', emails: ['1002011426@taded.org.il'], majors: [], grades: ['ח'], counselorGrades: [], pages: [] },
   { name: 'נדב גורן', emails: ['1002185618@taded.org.il'], majors: [], grades: ['ט'], counselorGrades: [], pages: [] },
-  { name: 'ניר מלכה', emails: ['nirmalka6@gmail.com'], majors: [], grades: ['יא'], counselorGrades: [], pages: [] },
+  { name: 'ניר מלכה', emails: ['nirmalka6@gmail.com'], majors: [], grades: ['יא'], counselorGrades: [], pages: [CIVICS_PAGE_KEY] },
   { name: 'אורלי רז', emails: ['1002641566@taded.org.il', 'orly.raz.1010@gmail.com'], majors: [], grades: ['יב'], counselorGrades: [], pages: [ENGLISH_PAGE_KEY] },
 
   // Page coordinators
   { name: 'ירון אלנר', emails: ['1002361946@taded.org.il'], majors: [], grades: [], counselorGrades: [], pages: [TZOMCHIM_PAGE_KEY] },
+
+  // Learning space coordinators (civics is in Nir Malka's row above; no coordinator yet for history or literature)
+  { name: 'ירון יעקב', emails: ['1002347115@taded.org.il', 'yaron.jacob@gmail.com'], majors: [], grades: [], counselorGrades: [], pages: [MATH_PAGE_KEY] },
+  { name: 'שרית כץ', emails: ['1002031387@taded.org.il', 'sarit8642@gmail.com'], majors: [], grades: [], counselorGrades: [], pages: [BIBLE_PAGE_KEY] },
 
   // Grade counselors
   { name: 'ענבל ממן', emails: ['1002209480@taded.org.il'], majors: [], grades: [], counselorGrades: ['ז'], pages: [] },

@@ -1827,7 +1827,8 @@ export default function InternalPageViewer({
 
                 {/* 4. Student Council */}
                 <div 
-                  className="p-5 rounded-2xl bg-[#0b1324] border border-school-line/60 shadow-lg flex flex-col justify-between"
+                  onClick={() => onNavigateToPage('course/junior/student-council')}
+                  className="group cursor-pointer p-5 rounded-2xl bg-[#0b1324] hover:bg-[#101b33] border border-school-line/60 hover:border-cyan-400/60 shadow-lg transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between"
                 >
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
@@ -1850,8 +1851,9 @@ export default function InternalPageViewer({
                       נציגות כיתתית דמוקרטית, ארגון הפסקות פעילות מוזיקליות, מכירות צדקה ושיפור האקלים החברתי בחטיבה.
                     </p>
                   </div>
-                  <div className="pt-4 mt-3 border-t border-white/5 text-[11px] font-bold text-school-muted">
-                    <span>פעילות קבועה לאורך שנת הלימודים</span>
+                  <div className="pt-4 mt-3 border-t border-white/5 flex items-center justify-between text-xs font-bold text-school-cyan group-hover:text-cyan-300">
+                    <span>כניסה לדף מועצת התלמידים</span>
+                    <ArrowRight className="w-4 h-4 -scale-x-100 group-hover:translate-x-1 transition-transform" />
                   </div>
                 </div>
               </div>
@@ -1872,6 +1874,35 @@ export default function InternalPageViewer({
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {/* IDF preparation (moved under social education) */}
+                <div 
+                  onClick={() => onNavigateToPage('course/idf-preparation')}
+                  className="group p-5 rounded-2xl bg-gradient-to-br from-[#101b33] to-[#0d1424] hover:bg-[#142342] border-2 border-indigo-500/40 hover:border-indigo-400 shadow-xl transition-all duration-300 hover:-translate-y-1 cursor-pointer flex flex-col justify-between"
+                >
+                  <div className="space-y-3 text-right">
+                    <div className="flex items-center justify-between">
+                      <div className="w-10 h-10 rounded-xl bg-indigo-500/15 text-indigo-400 flex items-center justify-center font-black group-hover:scale-110 transition-transform">
+                        <Award className="w-5 h-5" />
+                      </div>
+                      <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full border bg-indigo-500/20 text-indigo-300 border-indigo-500/40">
+                        שכבות י׳-יב׳
+                      </span>
+                    </div>
+                    <div>
+                      <h4 className="font-black text-base text-white group-hover:text-indigo-300 transition-colors">
+                        הכנה לצה"ל
+                      </h4>
+                      <p className="text-xs text-indigo-300/80 font-medium mt-0.5">
+                        סדנאות והרצאות בדרך לצו הראשון ולשירות
+                      </p>
+                    </div>
+                  </div>
+                  <div className="pt-4 mt-3 border-t border-white/10 flex items-center justify-between text-xs font-bold text-indigo-400 group-hover:text-indigo-300">
+                    <span>כניסה לדף ההכנה לצה"ל</span>
+                    <ArrowRight className="w-4 h-4 -scale-x-100 group-hover:translate-x-1 transition-transform" />
+                  </div>
+                </div>
+
                 {/* October 7 memorial day */}
                 <div 
                   onClick={() => onNavigateToPage('course/high-school/oct7-memorial-day')}
@@ -2194,7 +2225,7 @@ export default function InternalPageViewer({
 
                 {/* 4. Community Engagement */}
                 <div 
-                  onClick={() => onNavigateToPage('course/%D7%97%D7%98%D7%91/%D7%9E%D7%A2%D7%95%D7%A8%D7%91%D7%95%D7%AA-%D7%97%D7%91%D7%A8%D7%AA%D7%99-%D7%97%D7%91%D7%a8%D7%aa%D7%99%D7%aa-2/')}
+                  onClick={() => onNavigateToPage('course/high-school/community-engagement')}
                   className="group p-5 rounded-2xl bg-[#0b1324] hover:bg-[#101b33] border border-school-line/60 hover:border-pink-400/60 shadow-lg transition-all duration-300 hover:-translate-y-1 cursor-pointer flex flex-col justify-between"
                 >
                   <div className="space-y-3 text-right">
@@ -2208,7 +2239,7 @@ export default function InternalPageViewer({
                     </div>
                     <div>
                       <h4 className="font-black text-base text-white group-hover:text-pink-300 transition-colors">
-                        מעורבות חברתית והתנדבות בקהילה
+                        מעורבות חברתית והתנדבות בתיכון
                       </h4>
                       <p className="text-xs text-school-muted font-medium mt-0.5">
                         נתינה, התנדבות ומחויבות אישית לקהילה
@@ -2230,6 +2261,48 @@ export default function InternalPageViewer({
           {/* Dedicated Hub Blocks for High School Students Portal */}
           {(pageUrl === 'students-high' || pageUrl === 'course/חטע' || pageUrl.includes('%d7%97%d7%98%d7%a2-2') || page.title.includes('לתלמידי חטיבה עליונה') || page.title.includes('חטיבה עליונה')) && page.category !== 'שירותים להורים' && (
             <HighSchoolGradeCards onNavigateToPage={onNavigateToPage} />
+          )}
+
+          {/* Featured pages (project cards shown inside another page) */}
+          {page.featuredPages && page.featuredPages.length > 0 && (
+            <div className="space-y-4 pt-4">
+              <h3 className="text-lg font-black text-white">פרויקטים ופעילויות</h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {page.featuredPages.map((fKey: string) => {
+                  const fp: any = getInternalPage(fKey);
+                  if (!fp) return null;
+                  let fImg = '';
+                  if (fp.sections) {
+                    for (const fs of fp.sections) {
+                      if (!fImg && fs.images && fs.images.length > 0) {
+                        fImg = fs.images[0].url;
+                      }
+                    }
+                  }
+                  return (
+                    <div
+                      key={fKey}
+                      onClick={() => onNavigateToPage(fKey)}
+                      className="group rounded-2xl bg-gradient-to-br from-[#101b33] to-[#0d1424] hover:bg-[#142342] border-2 border-school-cyan/30 hover:border-school-cyan shadow-xl transition-all duration-300 hover:-translate-y-1 cursor-pointer flex flex-col overflow-hidden"
+                    >
+                      {fImg && (
+                        <div className="h-44 w-full overflow-hidden bg-school-panel2">
+                          <img src={fImg} alt={fp.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                        </div>
+                      )}
+                      <div className="p-5 space-y-2">
+                        <h4 className="font-black text-base text-white group-hover:text-school-cyan transition-colors">{fp.title}</h4>
+                        {fp.subtitle && <p className="text-xs text-school-muted leading-relaxed">{fp.subtitle}</p>}
+                        <div className="pt-3 border-t border-white/10 flex items-center justify-between text-xs font-bold text-school-cyan">
+                          <span>כניסה לדף הפרויקט</span>
+                          <ArrowRight className="w-4 h-4 -scale-x-100 group-hover:translate-x-1 transition-transform" />
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
           )}
 
           {/* Dynamic Extra Sections */}
