@@ -152,6 +152,13 @@ interface InternalPageViewerProps {
   onGoBackHome: () => void;
 }
 
+const getFeaturedTitle = (keys: string[]) => {
+  if (keys.every(key => key.includes('/credo-'))) {
+    return 'אני מאמין';
+  }
+  return 'פרויקטים ופעילויות';
+};
+
 export default function InternalPageViewer({ 
   pageUrl, 
   onNavigateToPage, 
@@ -2266,7 +2273,7 @@ export default function InternalPageViewer({
           {/* Featured pages (project cards shown inside another page) */}
           {page.featuredPages && page.featuredPages.length > 0 && (
             <div className="space-y-4 pt-4">
-              <h3 className="text-lg font-black text-white">פרויקטים ופעילויות</h3>
+              <h3 className="text-lg font-black text-white">{getFeaturedTitle(page.featuredPages)}</h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {page.featuredPages.map((fKey: string) => {
                   const fp: any = getInternalPage(fKey);

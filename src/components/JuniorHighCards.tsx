@@ -13,7 +13,8 @@ import {
   Heart, 
   Users, 
   Compass,
-  BookOpen
+  BookOpen,
+  Film
 } from 'lucide-react';
 
 interface JuniorHighCardsProps {
@@ -145,9 +146,9 @@ export const JuniorHighCards: React.FC<JuniorHighCardsProps> = ({ onNavigateToPa
       url: "course/%d7%97%d7%98%d7%91/%d7%a9%d7%99%d7%a9%d7%99-%d7%90%d7%99%d7%a9%d7%99/%d7%94%d7%99%d7%99%d7%97%d7%95%d7%93%d7%99%d7%95%d7%aa-%d7%a9%d7%9c-%d7%90%d7%a8%d7%a0%d7%a1/"
     },
     {
-      title: "פרויקט המנטורינג",
-      subtitle: "חיבור דורות: הייטקיסטים ומבוגרים מלווים",
-      desc: "מנטורים בכירים מהתעשייה והאקדמיה מלווים ומעצימים את התלמידים להצלחה מעשית.",
+      title: "תוכנית המנטורינג",
+      subtitle: "קשר אישי וקבוע עם איש צוות",
+      desc: "מפגש שבועי בקבוצות קטנות עם מנטור קבוע מצוות בית הספר, לתלמידי שכבת ז׳.",
       icon: HeartHandshake,
       badge: "מנהיגות וחדשנות",
       badgeColor: "bg-indigo-500/15 text-indigo-300 border-indigo-500/30",
@@ -223,7 +224,11 @@ export const JuniorHighCards: React.FC<JuniorHighCardsProps> = ({ onNavigateToPa
         byTitle('חינוך חברתי וערכי חט'),
         mergedEngagement,
         pageItem('course/junior/student-council', 'מועצת תלמידים', 'cyan', Users),
+        pageItem('course/junior/oct7-memorial-day', "שכבות ז'-ט'", 'rose', Heart),
+        pageItem('course/junior/alifut-bedaka',"שכבת ז'", 'emerald', Users),
         pageItem('course/junior/dubonei-hachlama', "שכבת ח'", 'pink', HeartHandshake),
+        pageItem('course/junior/life-and-death-tongue', "שכבת ח'", 'indigo', Heart),
+        pageItem('course/junior/running-for-life', 'קבוצת הכדורעף', 'cyan', Users),
         pageItem('course/junior/or-unetina-hanukkah', 'מועצת התלמידים', 'amber', Heart),
         byTitle('חודש הסובלנות'),
         byTitle('סדנת תקשורת'),
@@ -237,8 +242,35 @@ export const JuniorHighCards: React.FC<JuniorHighCardsProps> = ({ onNavigateToPa
         byTitle('כיתה אולימפית'),
         byTitle('אקדמיית הכדורסל'),
         byTitle('שישי אישי'),
-        byTitle('פרויקט המנטורינג'),
+        byTitle('תוכנית המנטורינג'),
+        pageItem('course/junior/program-720', 'למידה מותאמת אישית', 'cyan', Sparkles),
         byTitle('המסעאו')
+      ] as any
+    },
+    {
+      title: 'מסלולי העשרה',
+      items: [
+        pageItem('course/junior/track-cinema', 'קולנוע', 'violet', Film),
+        pageItem('course/junior/track-performing-arts', 'אמנויות הבמה', 'pink', Sparkles),
+        pageItem('course/junior/track-shavit', 'מדעים', 'emerald', Sparkles),
+        pageItem('course/junior/track-chess', 'שחמט', 'indigo', Award),
+        pageItem('course/junior/track-codeverse', 'תכנות', 'cyan', BookOpen),
+        pageItem('course/junior/track-robotics', 'רובוטיקה', 'cyan', Sparkles),
+        pageItem('course/junior/track-business', 'כלכלה', 'amber', BookOpen),
+        pageItem('course/junior/track-media', 'תקשורת', 'rose', Film),
+        pageItem('course/junior/track-ambassadors', 'דיבייט', 'indigo', Users),
+        pageItem('course/junior/track-law', 'משפטים', 'amber', Award),
+        pageItem('course/junior/track-art', 'אומנות', 'pink', Heart),
+        pageItem('course/junior/track-next-engineers', 'הנדסה', 'emerald', Sparkles),
+        pageItem('course/junior/track-sports-club', 'ספורט', 'rose', Award)
+      ] as any
+    },
+    {
+      title: 'אני מאמין: הנהלת החטיבה',
+      items: [
+        pageItem('course/junior/credo-nadav-goren', 'סגן מנהל', 'indigo', Heart),
+        pageItem('course/junior/credo-liron-cohen', 'פדגוגיה', 'emerald', Heart),
+        pageItem('course/junior/credo-elinor-perl', 'חינוך חברתי', 'rose', Heart)
       ] as any
     },
     {
