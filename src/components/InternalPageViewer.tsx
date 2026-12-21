@@ -1576,6 +1576,54 @@ export default function InternalPageViewer({
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {/* Elinor's junior social-ed activities (added 21.12), newest first */}
+                {([
+                  ['course/junior/or-shel-hibur', "שכבת ט'"],
+                  ['course/junior/me-rayon-la-asiya', "שכבת ט'"],
+                  ['course/junior/dorot-nifgashim', "שכבות ח'-ט'"],
+                  ['course/junior/life-and-death-tongue', "שכבת ח'"],
+                  ['course/junior/running-for-life', 'קבוצת הכדורעף'],
+                  ['course/junior/alifut-bedaka', "שכבת ז'"],
+                  ['course/junior/oct7-memorial-day', "שכבות ז'-ט'"]
+                ] as [string, string][]).map(([key, badge]) => {
+                  const p: any = (allPages as any)[key];
+                  if (!p) return null;
+                  const img = p.sections?.find((s: any) => s.images?.length)?.images?.[0]?.url;
+                  return (
+                    <div
+                      key={key}
+                      onClick={() => onNavigateToPage(key)}
+                      className="group rounded-2xl bg-gradient-to-br from-[#101b33] to-[#0d1424] hover:bg-[#142342] border-2 border-rose-500/40 hover:border-rose-400 shadow-xl transition-all duration-300 hover:-translate-y-1 cursor-pointer flex flex-col justify-between overflow-hidden"
+                    >
+                      {img && (
+                        <div className="relative h-44 w-full overflow-hidden bg-school-panel2">
+                          <img src={img} alt={p.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                          <div className="absolute inset-0 bg-gradient-to-t from-[#101b33] via-transparent to-black/30" />
+                          <div className="absolute top-3 inset-x-3 flex items-center justify-between">
+                            <div className="w-8 h-8 rounded-lg bg-black/60 backdrop-blur-md text-rose-400 flex items-center justify-center font-black">
+                              <Heart className="w-4 h-4" />
+                            </div>
+                            <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full border bg-rose-500/80 backdrop-blur-md text-white border-rose-400 shadow">
+                              {badge}
+                            </span>
+                          </div>
+                        </div>
+                      )}
+                      <div className="p-5 space-y-3 flex-1 flex flex-col justify-between">
+                        <div>
+                          <h4 className="font-black text-base text-white group-hover:text-rose-300 transition-colors">{p.title}</h4>
+                          {p.subtitle && <p className="text-xs text-rose-300/80 font-medium mt-0.5">{p.subtitle}</p>}
+                          {p.content?.[0] && <p className="text-xs text-school-muted leading-relaxed mt-2 line-clamp-2">{p.content[0]}</p>}
+                        </div>
+                        <div className="pt-3 border-t border-white/10 flex items-center justify-between text-xs font-bold text-rose-400 group-hover:text-rose-300">
+                          <span>כניסה לדף הפעילות</span>
+                          <ArrowRight className="w-4 h-4 -scale-x-100 group-hover:translate-x-1 transition-transform" />
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+
                 {/* Or U'netina Hanukkah project (student council) */}
                 <div 
                   onClick={() => onNavigateToPage('course/junior/or-unetina-hanukkah')}
