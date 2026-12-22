@@ -84,7 +84,7 @@ export const MajorDedicatedPage: React.FC<MajorDedicatedPageProps> = ({
       if (cMatch) return cMatch;
     }
     if (majorIdSafe.includes('biology') || majorTitleSafe.includes('ביולוגיה')) {
-      const bMatch = allTeachersList.find(t => t.name && (t.name.includes('דוידוביץ') || t.name.includes('גיל')));
+      const bMatch = allTeachersList.find(t => t.name && t.name.includes('דוידוביץ'));
       if (bMatch) return bMatch;
     }
     if (majorIdSafe.includes('pe') || majorTitleSafe.includes('חנ"ג') || majorTitleSafe.includes('חינוך גופני')) {

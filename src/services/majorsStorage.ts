@@ -56,7 +56,29 @@ export const DEFAULT_MAJORS: SchoolMajor[] = [
     title: 'ביולוגיה',
     division: 'high_school',
     shortDescription: 'חקר מערכות החיים, גנטיקה, אקולוגיה, פיזיולוגיה של האדם וביוטכנולוגיה.',
-    fullDescription: 'מגמת ביולוגיה מעניקה הבנה מעמיקה במערכות גוף האדם, התא, אקולוגיה, גנטיקה, אבולוציה וביוטכנולוגיה, תוך שילוב עבודות מעבדה מקיפות ומחקר שדה.',
+    fullDescription: 'מגמת ביולוגיה – לגלות את סוד החיים, להבין את המחר\nלימודי הביולוגיה מעוררים סקרנות אמיתית ומזמינים אתכם להתבונן לעומק במערכות שמחזיקות את העולם שלנו. זוהי מגמה מדעית-ריאלית בהיקף של 5 יחידות לימוד, שמחברת בין התא המיקרוסקופי לבין שאלות אקטואליות ורפואיות שמעצבות את העתיד – מביוטכנולוגיה והנדסה גנטית ועד רפואה מותאמת אישית.',
+    sections: [
+      {
+        title: 'חוויית למידה שיוצאת מהכיתה',
+        text: 'המגמה בנויה כך שתחוו מדע כפי שהוא באמת – לא רק על דפי המחברת:',
+        list: [
+          'מעבדות ועבודת חקר: ביצוע ניסויים, הכנה לבגרות במעבדה, קריאת מאמרים מדעיים ועבודת ביוחקר הכוללת מחקר במכון מחקר וסיור אקולוגי בטבע.',
+          'אקדמיה ושטח: סיורים באוניברסיטאות ובמכוני מחקר, הרצאות של חוקרים בכירים ויציאות לשטח – כולל מפגש בלתי נשכח עם שונית האלמוגים באילת.',
+          'נקודות זכות אקדמיות: במסגרת המגמה תלמדו קורס של האוניברסיטה העברית ותיגשו למבחן באוניברסיטה, המקנה 2 נקודות זכות בהשכלה כללית לכל תואר בעתיד.'
+        ]
+      },
+      {
+        title: 'מקומכם איתנו',
+        text: 'אם יש בכם סקרנות, התמדה, יכולת חשיבה גבוהה ורצון להבין איך החיים עובדים – מקומכם איתנו.'
+      },
+      {
+        title: 'תנאי קבלה',
+        list: [
+          'הישגים: ממוצע ציונים כללי 85 ומעלה, וציון במדע וטכנולוגיה 80 ומעלה.',
+          'מתמטיקה: מתאים לתלמידי מתמטיקה בהיקף 4 או 5 יחידות לימוד.'
+        ]
+      }
+    ],
     icon: 'Dna',
     highlights: [
       'ביולוגיה של האדם, התא והתורשה (גנטיקה)',
@@ -399,11 +421,13 @@ export const resetToOfficialMajors = async (): Promise<SchoolMajor[]> => {
 };
 
 /**
- * The stored social sciences major has no sections of its own yet, so the text
+ * These stored majors have no sections of their own yet, so the text
  * from the defaults is shown until someone saves sections in the admin panel.
  */
+const MAJORS_WITH_CODE_CONTENT = ['major-social-sciences', 'major-biology'];
+
 const withDefaultContent = (major: SchoolMajor): SchoolMajor => {
-  if (major.id !== 'major-social-sciences') {
+  if (!MAJORS_WITH_CODE_CONTENT.includes(major.id)) {
     return major;
   }
   if (major.sections && major.sections.length > 0) {
