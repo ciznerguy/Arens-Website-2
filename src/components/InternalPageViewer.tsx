@@ -59,7 +59,8 @@ import {
   getCounselorMainPage,
   isGradeMainPage,
   getGradeMainPage,
-  getGradeBaseDefaultPage
+  getGradeBaseDefaultPage,
+  getStaffCredo
 } from '../data/internalPages';
 import { JuniorHighCards } from './JuniorHighCards';
 import { HighSchoolGradeCards } from './HighSchoolGradeCards';
@@ -68,6 +69,7 @@ import { gradesData } from '../data';
 import { allTeachersList } from '../data/teachersList';
 import { getHebrewInitials, getAvatarColor } from '../utils/avatarUtils';
 import { TeacherAvatar } from './TeacherAvatar';
+import { StaffProfileModal } from './StaffProfileModal';
 import { ParentsMeetingSlideshow } from './ParentsMeetingSlideshow';
 import { getStoredMajors } from '../services/majorsStorage';
 import { SchoolMajor, StaffMember } from '../types';
@@ -166,6 +168,7 @@ export default function InternalPageViewer({
 }: InternalPageViewerProps) {
   // Reactive trigger to force update content instantly when overrides are changed in CMS
   const [updateCounter, setUpdateCounter] = useState(0);
+  const [profileMember, setProfileMember] = useState<StaffMember | null>(null);
   const [classesOverrides, setClassesOverrides] = useState<Record<string, any[]>>({});
 
   useEffect(() => {
@@ -399,6 +402,7 @@ export default function InternalPageViewer({
   if (isMainGrade && currentGrade) {
     return (
       <div className="min-h-screen text-right" dir="rtl">
+        <StaffProfileModal member={profileMember} onClose={() => setProfileMember(null)} />
         {/* HERO SECTION - SUB-SITE BRANDING */}
         <div className="relative overflow-hidden bg-gradient-to-b from-school-bg via-school-panel/60 to-school-bg py-20 px-4 md:px-8 border-b border-school-line/30">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_-20%,rgba(34,211,238,0.15),transparent_70%)] pointer-events-none" />
@@ -740,14 +744,24 @@ export default function InternalPageViewer({
                       {coordinatorsList.map((coord, cIdx) => {
                         // A counselor's card opens the grade counselor page
                         const counselorUrl = (coord.role || '').includes('יועצ') ? COUNSELOR_CANONICAL_KEYS[cleanGradeKey] : undefined;
+                        // Staff with an "אני מאמין" letter open their card in a popup
+                        const hasCredo = getStaffCredo(coord.name) !== null;
+                        const isClickable = hasCredo || counselorUrl !== undefined;
+                        const handleOpen = () => {
+                          if (hasCredo) {
+                            setProfileMember(coord.staff || { id: coord.name, name: coord.name, role: coord.role, bio: '', imageUrl: '', isManagement: false });
+                          } else if (counselorUrl) {
+                            onNavigateToPage(counselorUrl);
+                          }
+                        };
                         return (
                         <div
                           key={cIdx}
-                          role={counselorUrl ? 'link' : undefined}
-                          tabIndex={counselorUrl ? 0 : undefined}
-                          onClick={counselorUrl ? () => onNavigateToPage(counselorUrl) : undefined}
-                          onKeyDown={counselorUrl ? (e) => { if (e.key === 'Enter') { onNavigateToPage(counselorUrl); } } : undefined}
-                          className={`flex flex-col items-center gap-2 p-3 rounded-2xl bg-school-bg/40 border border-school-line/50 ${counselorUrl ? 'cursor-pointer hover:border-purple-400/60 hover:shadow-md transition-all' : ''}`}
+                          role={hasCredo ? 'button' : counselorUrl ? 'link' : undefined}
+                          tabIndex={isClickable ? 0 : undefined}
+                          onClick={isClickable ? handleOpen : undefined}
+                          onKeyDown={isClickable ? (e) => { if (e.key === 'Enter' && e.target === e.currentTarget) { handleOpen(); } } : undefined}
+                          className={`flex flex-col items-center gap-2 p-3 rounded-2xl bg-school-bg/40 border border-school-line/50 ${isClickable ? 'cursor-pointer hover:border-purple-400/60 hover:shadow-md transition-all' : ''}`}
                         >
                           {/* Avatar with Hebrew initials or uploaded photo */}
                           <TeacherAvatar
@@ -764,11 +778,21 @@ export default function InternalPageViewer({
                             {coord.staff?.email && (
                               <p onClick={(e) => e.stopPropagation()} className="text-[10px] text-school-muted mt-1 select-all hover:text-white transition-colors font-mono inline-block" dir="ltr">{coord.staff.email}</p>
                             )}
+                            {hasCredo && (
+                              <p className="text-[11px] font-bold text-rose-600 pt-1 flex items-center justify-center gap-1">
+                                <Heart className="w-3.5 h-3.5 shrink-0" />
+                                <span>אני מאמין</span>
+                              </p>
+                            )}
                             {counselorUrl && (
-                              <p className="text-[11px] font-bold text-purple-600 pt-1 flex items-center justify-center gap-1">
+                              <button
+                                type="button"
+                                onClick={(e) => { e.stopPropagation(); onNavigateToPage(counselorUrl); }}
+                                className="mx-auto text-[11px] font-bold text-purple-600 pt-1 flex items-center justify-center gap-1 cursor-pointer hover:underline"
+                              >
                                 <span>לדף היועצת</span>
                                 <ChevronLeft className="w-3.5 h-3.5 shrink-0" />
-                              </p>
+                              </button>
                             )}
                           </div>
                         </div>

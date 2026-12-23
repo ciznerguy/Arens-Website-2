@@ -3025,3 +3025,22 @@ export function saveGradeClassesOverride(grade: string, classes: any[]): Promise
     return Promise.resolve(false);
   }
 }
+
+/** The "אני מאמין" letter of a staff member, found by name. Names may be partial, such as "רינת שטקל". */
+export const getStaffCredo = (name: string): InternalPage | null => {
+  const words = name.trim().split(/\s+/);
+  if (words.length < 2) {
+    return null;
+  }
+  for (const key of Object.keys(STAFF_CREDO_PAGES)) {
+    const page = STAFF_CREDO_PAGES[key];
+    if (page.category !== 'אני מאמין') {
+      continue;
+    }
+    const credoWords = page.title.replace('אני מאמין:', '').trim().split(/\s+/);
+    if (words.every(w => credoWords.includes(w)) || credoWords.every(w => words.includes(w))) {
+      return getInternalPage(key) || page;
+    }
+  }
+  return null;
+};
