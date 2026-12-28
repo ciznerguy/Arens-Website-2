@@ -550,7 +550,7 @@ export default function EduVibrantHomePage({
           </a>
 
           <a 
-            href="https://ofek.snunit.k12.il/" 
+            href="https://myofek.cet.ac.il/" 
             target="_blank" 
             rel="noopener noreferrer" 
             className="p-4 bg-[#FFFFFF] rounded-2xl border border-[#C4C5D7]/40 hover:border-[#1D4ED8] transition-all flex flex-col items-center text-center shadow-xs group"

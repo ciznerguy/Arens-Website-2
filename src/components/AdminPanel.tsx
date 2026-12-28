@@ -1086,7 +1086,7 @@ export default function AdminPanel({ onClose, onNavigateToPage, activeTheme, onT
     } else {
       setSocialFacebook('https://www.facebook.com/arens.school');
       setSocialInstagram('https://www.instagram.com/arens_school_pt');
-      setSocialYoutube('https://www.youtube.com/@ArensSchool');
+      setSocialYoutube('https://www.youtube.com/@6%D7%A9%D7%A0%D7%AA%D7%99%D7%9E%D7%A9%D7%94%D7%90%D7%A8%D7%A0%D7%A1');
     }
 
     return () => {
