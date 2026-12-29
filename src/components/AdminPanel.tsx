@@ -219,7 +219,7 @@ export default function AdminPanel({ onClose, onNavigateToPage, activeTheme, onT
   const [hpBall3, setHpBall3] = useState<string>('דיאלוג');
   const [hpPrimaryBtn, setHpPrimaryBtn] = useState<string>('כניסה לשכבות');
   const [hpSecondaryBtn, setHpSecondaryBtn] = useState<string>('מה מתרחש אצלנו?');
-  const [hpExamScheduleUrl, setHpExamScheduleUrl] = useState<string>('https://script.google.com/macros/s/AKfycbxS0rH0Y_vJ8TOkLFhZQiloKeCLrvmwZL0ih-NlDWFOfayTd-HknObU6Jfd_9KNoafe0Q/exec');
+  const [hpExamScheduleUrl, setHpExamScheduleUrl] = useState<string>('/exams.html');
 
   useEffect(() => {
     try {
@@ -234,7 +234,7 @@ export default function AdminPanel({ onClose, onNavigateToPage, activeTheme, onT
         setHpBall3(parsed.ball3 || 'דיאלוג');
         setHpPrimaryBtn(parsed.primaryBtnText || 'כניסה לשכבות');
         setHpSecondaryBtn(parsed.secondaryBtnText || 'מה מתרחש אצלנו?');
-        setHpExamScheduleUrl(parsed.examScheduleUrl || 'https://script.google.com/macros/s/AKfycbxS0rH0Y_vJ8TOkLFhZQiloKeCLrvmwZL0ih-NlDWFOfayTd-HknObU6Jfd_9KNoafe0Q/exec');
+        setHpExamScheduleUrl(parsed.examScheduleUrl || '/exams.html');
       }
     } catch (e) {
       console.error(e);
@@ -282,7 +282,7 @@ export default function AdminPanel({ onClose, onNavigateToPage, activeTheme, onT
         setHpBall3('דיאלוג');
         setHpPrimaryBtn('כניסה לשכבות');
         setHpSecondaryBtn('מה מתרחש אצלנו?');
-        setHpExamScheduleUrl('https://script.google.com/macros/s/AKfycbxS0rH0Y_vJ8TOkLFhZQiloKeCLrvmwZL0ih-NlDWFOfayTd-HknObU6Jfd_9KNoafe0Q/exec');
+        setHpExamScheduleUrl('/exams.html');
 
         window.dispatchEvent(new Event('homepage_settings_updated'));
         window.dispatchEvent(new Event('hero_balls_updated'));
@@ -3786,7 +3786,7 @@ export default function AdminPanel({ onClose, onNavigateToPage, activeTheme, onT
                           כתובת קישור (URL) של לוח המבחנים:
                         </label>
                         <input
-                          type="url"
+                          type="text"
                           value={hpExamScheduleUrl}
                           onChange={(e) => setHpExamScheduleUrl(e.target.value)}
                           placeholder="https://script.google.com/macros/s/.../exec"

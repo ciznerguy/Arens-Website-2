@@ -110,6 +110,14 @@ const GRADES = [
   { g: "יב", u: "course/%d7%97%d7%98%d7%a2-2/%d7%a9%d7%9b%d7%91%d7%aa-%d7%99%d7%91/" }
 ];
 
+// Older saved settings still hold the Google link, which fails for visitors with several Google accounts
+function examCalendarHref(url?: string) {
+  if (!url || url.includes('AKfycbxS0rH0Y_vJ8TOkLFhZQiloKeCLrvmwZL0ih')) {
+    return '/exams.html';
+  }
+  return url;
+}
+
 export default function App() {
   const [activeTab, setActiveTab] = useState<string>('home');
   const [activeTheme, setActiveTheme] = useState<string>(() => {
@@ -619,7 +627,7 @@ export default function App() {
           heroDescription: 'רוצים ללמוד ולהצליח ולצד זה להתפתח ולהתקדם? הגעתם למקום הנכון! בואו ללמוד במקום שיוביל אתכם לצמוח ולבנות חברה טובה יותר…',
           primaryBtnText: 'כניסה לשכבות',
           secondaryBtnText: 'מה מתרחש אצלנו?',
-          examScheduleUrl: 'https://script.google.com/macros/s/AKfycbxS0rH0Y_vJ8TOkLFhZQiloKeCLrvmwZL0ih-NlDWFOfayTd-HknObU6Jfd_9KNoafe0Q/exec',
+          examScheduleUrl: '/exams.html',
           ...JSON.parse(saved)
         };
       }
@@ -632,7 +640,7 @@ export default function App() {
       heroDescription: 'רוצים ללמוד ולהצליח ולצד זה להתפתח ולהתקדם? הגעתם למקום הנכון! בואו ללמוד במקום שיוביל אתכם לצמוח ולבנות חברה טובה יותר…',
       primaryBtnText: 'כניסה לשכבות',
       secondaryBtnText: 'מה מתרחש אצלנו?',
-      examScheduleUrl: 'https://script.google.com/macros/s/AKfycbxS0rH0Y_vJ8TOkLFhZQiloKeCLrvmwZL0ih-NlDWFOfayTd-HknObU6Jfd_9KNoafe0Q/exec'
+      examScheduleUrl: '/exams.html'
     };
   });
 
@@ -977,6 +985,7 @@ export default function App() {
               </div>
             </button>
 
+            <div className="flex items-center gap-4">
             {/* Socials immediately under the logo */}
             {(socials.facebook || socials.instagram || socials.youtube) && (
               <div className="flex items-center gap-3 pr-1 animate-fade-in">
@@ -1015,6 +1024,16 @@ export default function App() {
                 )}
               </div>
             )}
+              {/* Exam calendar button */}
+              <a
+                href={examCalendarHref(homepageSettings.examScheduleUrl)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="shrink-0 inline-flex items-center px-3 py-1 rounded-lg bg-orange-500 hover:bg-orange-600 text-white text-xs font-black whitespace-nowrap shadow-md transition-colors [text-shadow:none]"
+              >
+                לוח מבחנים
+              </a>
+            </div>
           </div>
           {/* Desktop Navigation */}
           <nav className="hidden lg:flex items-center gap-1.5 mr-auto ml-4">

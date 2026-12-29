@@ -1,0 +1,1497 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <!--
+    לוח מבחנים ואירועים - עמוד באתר ארנס. מקור הנתונים: גיליון גוגל, דרך /api/calendar
+    יומן גרסאות:
+    גרסת אתר 1 | 29/12/2026 | הועתק מגרסה 19 של האפסקריפט, בלי תלות בחשבון גוגל של הגולש
+  -->
+  
+  <base target="_top">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>בית ספר שש שנתי משה ארנס | לוח בחינות ותכנון למידה</title>
+  
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+  
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root {
+      --page-bg: #f8fafc;
+      --white: #ffffff;
+      --line: #e2e8f0;
+      --text: #334155;
+      --text-soft: #64748b;
+      --text-light: #94a3b8;
+      --heading: #0f172a;
+
+       
+      --brand-bg: #f0fdfa;
+      --brand-border: #99f6e4;
+      --brand-text: #0f766e;
+      --brand-primary: #0d9488;
+
+       
+      --g10-bg: #ecfdf5;
+      --g10-border: #34d399;
+      --g10-text: #047857;
+
+      --g11-bg: #fffbeb;
+      --g11-border: #fbbf24;
+      --g11-text: #b45309;
+
+      --g12-bg: #eef2ff;
+      --g12-border: #818cf8;
+      --g12-text: #4338ca;
+
+      --shadow: 0 10px 25px -4px rgba(15, 23, 42, 0.06), 0 4px 10px -2px rgba(15, 23, 42, 0.03);
+    }
+
+    * { box-sizing: border-box; }
+    html, body, button, select, option, input, a {
+      font-family: "Heebo", Arial, sans-serif !important;
+    }
+
+    body {
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 90% 0%, rgba(14, 165, 233, 0.06), transparent 35%),
+        radial-gradient(circle at 10% 8%, rgba(20, 184, 166, 0.06), transparent 30%),
+        var(--page-bg);
+      min-height: 100vh;
+    }
+
+    .page {
+      width: min(1450px, calc(100% - 32px));
+      margin: auto;
+      padding: 24px 0 50px;
+    }
+
+    .school {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      margin-bottom: 8px;
+      border: 1px solid var(--brand-border);
+      border-radius: 999px;
+      background: var(--brand-bg);
+      color: var(--brand-text);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .pastel-line {
+      display: flex;
+      width: 220px;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .pastel-line span {
+      flex: 1;
+      height: 4.5px;
+      border-radius: 999px;
+    }
+    .pastel-line .c1 { background: #0284c7; }
+    .pastel-line .c2 { background: #0d9488; }
+    .pastel-line .c3 { background: #f59e0b; }
+    .pastel-line .c4 { background: #6366f1; }
+
+    .grade-btn {
+      min-width: 60px;
+      height: 42px;
+      padding: 0 14px;
+      border: 1.5px solid;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all .15s ease;
+    }
+    .grade-btn:hover { transform: translateY(-1px); }
+    .grade-btn[data-grade="all"] { background: #ffffff; border-color: #cbd5e1; color: #475569; }
+    .grade-btn[data-grade="all"].active { background: #0f172a; border-color: #0f172a; color: #ffffff; }
+
+    .grade-btn[data-grade="י׳"] { background: var(--g10-bg); border-color: #a7f3d0; color: var(--g10-text); }
+    .grade-btn[data-grade="י׳"].active { background: #059669; border-color: #059669; color: #ffffff; box-shadow: 0 4px 12px rgba(5, 150, 105, 0.35); }
+
+    .grade-btn[data-grade="י״א"] { background: var(--g11-bg); border-color: #fde68a; color: var(--g11-text); }
+    .grade-btn[data-grade="י״א"].active { background: #d97706; border-color: #d97706; color: #ffffff; box-shadow: 0 4px 12px rgba(217, 119, 6, 0.35); }
+
+    .grade-btn[data-grade="י״ב"] { background: var(--g12-bg); border-color: #c7d2fe; color: var(--g12-text); }
+    .grade-btn[data-grade="י״ב"].active { background: #4f46e5; border-color: #4f46e5; color: #ffffff; box-shadow: 0 4px 12px rgba(79, 70, 229, 0.35); }
+
+    .class-btn {
+      height: 42px;
+      padding: 0 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      background: #ffffff;
+      color: #334155;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all .15s ease;
+    }
+    .class-btn:hover { background: var(--brand-bg); border-color: var(--brand-border); color: var(--brand-text); }
+    .class-btn.active { background: #0f766e; border-color: #0f766e; color: #ffffff; }
+
+    .cal-cell {
+      min-height: 125px;
+      transition: background-color .15s ease;
+    }
+    .cal-cell:hover { background-color: #f8fafc; }
+
+    .event-chip {
+      padding: 4px 8px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      line-height: 1.35;
+      cursor: pointer;
+      transition: transform .1s ease, box-shadow .1s ease;
+      display: block;
+      margin-bottom: 4px;
+      border-width: 1px;
+    }
+    .event-chip:hover { transform: translateY(-1px); box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+
+    .event-chip.exam { background: #fff1f2; border-color: #fecdd3; color: #9f1239; }
+    .event-chip.bagrut { background: #ffe4e6; border-color: #fda4af; color: #881337; font-weight: 700; }
+    .event-chip.holiday { background: #fff7ed; border-color: #fed7aa; color: #c2410c; }
+    .event-chip.event { background: #f0f9ff; border-color: #bae6fd; color: #0369a1; }
+    .event-chip.general { background: #f8fafc; border-color: #e2e8f0; color: #475569; }
+
+     
+    #calendarGrid.is-mobile .cal-cell { min-height: 0 !important; padding: 0 !important; }
+    .m-cell { display: flex; flex-direction: column; align-items: center; gap: 4px; height: 58px; padding-top: 8px; background: #ffffff; border: 0; cursor: pointer; }
+    .m-num { width: 30px; height: 30px; border-radius: 999px; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 800; color: #334155; }
+    .m-cell.today .m-num { box-shadow: inset 0 0 0 2px #0d9488; }
+    .m-cell.selected .m-num { background: #0f766e; color: #ffffff; box-shadow: none; }
+    .m-dots { display: flex; gap: 3px; height: 6px; }
+    .m-dot { width: 6px; height: 6px; border-radius: 999px; }
+    .m-dot.exam, .m-dot.bagrut { background: #e11d48; }
+    .m-dot.holiday { background: #f59e0b; }
+    .m-dot.event { background: #0ea5e9; }
+    .m-dot.general { background: #94a3b8; }
+
+    @media print {
+      body { background: #ffffff !important; }
+      .screen-only { display: none !important; }
+      .page { width: 100% !important; padding: 0 !important; }
+      .cal-cell { min-height: 90px !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page">
+    
+    
+    <header class="mb-5 screen-only">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <div class="school">
+            <span class="w-2 h-2 rounded-full bg-teal-500"></span>
+            בית ספר שש שנתי משה ארנס
+          </div>
+          <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+            לוח בחינות ותכנון למידה
+          </h1>
+          <div class="pastel-line">
+            <span class="c1"></span>
+            <span class="c2"></span>
+            <span class="c3"></span>
+            <span class="c4"></span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div class="flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-full bg-white border border-slate-200 shadow-xs text-slate-500">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span>סנכרון פעיל מ-Google Sheets</span>
+            <span class="text-slate-300">•</span>
+            <span id="lastUpdatedText" class="text-slate-500">טוען...</span>
+          </div>
+
+          <button onclick="loadData(true)" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 text-xs font-bold transition flex items-center gap-1.5 shadow-xs">
+            <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+            <span>רענון</span>
+          </button>
+
+          
+          <div class="inline-flex p-1 bg-white border border-slate-200 rounded-xl shadow-xs text-xs font-bold">
+            <button id="tabCalendarBtn" onclick="switchMainTab('calendar')" class="px-3.5 py-1.5 rounded-lg bg-teal-700 text-white transition">
+              לוח שנה חודשי
+            </button>
+            <button id="tabTableBtn" onclick="switchMainTab('table')" class="px-3.5 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition">
+              טבלה מלאה
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    
+    <div id="loadingBanner" class="screen-only mb-5 px-4 py-3 rounded-2xl border border-teal-200 bg-teal-50 text-teal-800 text-sm font-bold">
+      ⏳ טוען את לוח המבחנים... זה לוקח עד 10 שניות
+    </div>
+
+    
+    <div id="controlsSection" class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm mb-5 screen-only space-y-4">
+      <div class="flex flex-wrap items-end gap-3.5">
+        
+        
+        <div>
+          <div class="text-xs font-bold text-slate-500 mb-1.5">שכבה:</div>
+          <div class="flex items-center gap-1.5">
+            <button onclick="setGradeFilter('')" class="grade-btn active" data-grade="all">הכל</button>
+            <button onclick="setGradeFilter('י׳')" class="grade-btn" data-grade="י׳">י׳</button>
+            <button onclick="setGradeFilter('י״א')" class="grade-btn" data-grade="י״א">י״א</button>
+            <button onclick="setGradeFilter('י״ב')" class="grade-btn" data-grade="י״ב">י״ב</button>
+          </div>
+        </div>
+
+        
+        <div id="classFilterWrapper" class="hidden">
+          <div class="text-xs font-bold text-slate-500 mb-1.5">כיתה:</div>
+          <div id="classButtonsContainer" class="flex items-center gap-1.5 flex-wrap"></div>
+        </div>
+
+        
+        <div class="min-w-[170px]">
+          <div class="text-xs font-bold text-slate-500 mb-1.5">מקצוע:</div>
+          <select id="subjectSelect" onchange="setSubjectFilter(this.value)" class="w-full h-[42px] px-3 bg-white border border-slate-300 rounded-xl text-sm font-semibold text-slate-700 focus:outline-none focus:border-teal-600">
+            <option value="">כל המקצועות</option>
+            <option value="מתמטיקה">מתמטיקה</option>
+            <option value="אנגלית">אנגלית</option>
+            <option value="ספרות">ספרות</option>
+            <option value="תנ״ך">תנ״ך</option>
+            <option value="היסטוריה">היסטוריה</option>
+            <option value="אזרחות">אזרחות</option>
+            <option value="חינוך גופני">חינוך גופני</option>
+            <option value="ערבית">ערבית</option>
+            <option value="מדעי המחשב">מדעי המחשב</option>
+            <option value="ביולוגיה">ביולוגיה / מעבדה</option>
+            <option value="פיזיקה">פיזיקה</option>
+            <option value="כימיה">כימיה</option>
+            <option value="מידע ונתונים">מידע ונתונים</option>
+            <option value="סייברגאוגרפיה">סייברגאוגרפיה</option>
+            <option value="ניהול כלכלה">ניהול כלכלה</option>
+            <option value="מדעי החברה">מדעי החברה</option>
+            <option value="תיאטרון">תיאטרון</option>
+            <option value="ספרות מורחב">ספרות מורחב</option>
+            <option value="פסיכולוגיה">פסיכולוגיה</option>
+            <option value="סוציולוגיה">סוציולוגיה</option>
+            <option value="מורחבים">מורחבים</option>
+          </select>
+        </div>
+
+        
+        <div class="flex-1 min-w-[200px]">
+          <div class="text-xs font-bold text-slate-500 mb-1.5">חיפוש חופשי:</div>
+          <div class="relative">
+            <input 
+              type="text" 
+              id="searchInput" 
+              placeholder="חיפוש לפי מבחן, נושא או מורה..." 
+              oninput="handleSearch(this.value)"
+              class="w-full h-[42px] pr-9 pl-4 bg-white border border-slate-300 rounded-xl text-sm font-medium focus:outline-none focus:border-teal-600 text-slate-800"
+            >
+            <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-slate-400">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+            </div>
+          </div>
+        </div>
+
+        
+        <div class="flex items-center gap-2">
+          <button onclick="window.print()" class="h-[42px] px-3.5 bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-xs" title="הדפסת לוח A4">
+            <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+            <span>הדפסה</span>
+          </button>
+          
+          <button onclick="resetFilters()" class="h-[42px] px-3.5 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-xl text-xs font-bold transition" title="איפוס">
+            איפוס
+          </button>
+        </div>
+
+      </div>
+
+      
+      <div id="activeFiltersRow" class="hidden pt-2 border-t border-slate-100 text-xs text-slate-500 flex items-center gap-2 flex-wrap">
+        <span class="font-bold text-slate-700">סינון פעיל:</span>
+        <span id="activeFiltersText" class="font-medium text-teal-700 bg-teal-50 px-2 py-0.5 rounded-md border border-teal-200"></span>
+      </div>
+    </div>
+
+    
+    <div id="subjectResultsPanel" class="hidden bg-white border border-teal-200 rounded-2xl p-4 sm:p-5 shadow-sm mb-5 screen-only space-y-3">
+      <div class="flex items-center justify-between gap-2 flex-wrap">
+        <div id="subjectResultsTitle" class="text-sm font-black text-slate-900"></div>
+        <div class="flex items-center gap-2">
+          <button id="copyResultsBtn" onclick="copySubjectResults()" class="h-[38px] px-3.5 bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 rounded-xl text-xs font-bold transition">העתקה</button>
+          <button onclick="sendSubjectResultsToWhatsApp()" class="h-[38px] px-3.5 bg-[#25D366] hover:bg-[#1ebe5a] text-white rounded-xl text-xs font-bold transition">שליחה בוואטסאפ</button>
+        </div>
+      </div>
+      <textarea id="subjectResultsText" dir="rtl" rows="8" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-sm leading-relaxed text-slate-800 focus:outline-none focus:border-teal-600"></textarea>
+      <div class="text-[11px] text-slate-400">אפשר לערוך את הטקסט לפני השליחה.</div>
+    </div>
+
+    
+    <div id="calendarViewContainer">
+      
+      
+      <div class="bg-white border border-slate-200 rounded-2xl p-4 mb-4 shadow-xs flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <button onclick="changeMonth(-1)" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition" title="חודש קודם">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+          </button>
+          <button onclick="goToToday()" class="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition">
+            היום
+          </button>
+          <button onclick="changeMonth(1)" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition" title="חודש הבא">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+          </button>
+        </div>
+
+        <h2 id="calendarMonthTitle" class="text-xl sm:text-2xl font-black text-slate-900 font-heading">
+          ספטמבר 2026
+        </h2>
+
+        <div class="text-xs font-semibold text-slate-400">
+          <span id="eventsCountBadge">0 אירועים</span>
+        </div>
+      </div>
+
+      
+      <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
+        <div class="grid grid-cols-6 bg-slate-100 border-b border-slate-200 text-center text-xs font-bold text-slate-700">
+          <div class="py-2.5">ראשון</div>
+          <div class="py-2.5">שני</div>
+          <div class="py-2.5">שלישי</div>
+          <div class="py-2.5">רביעי</div>
+          <div class="py-2.5">חמישי</div>
+          <div class="py-2.5">שישי</div>
+        </div>
+        <div id="calendarGrid" class="grid grid-cols-6 divide-x divide-x-reverse divide-y divide-slate-200"></div>
+      </div>
+
+      
+      <div id="mobileDayPanel" class="hidden mt-3 space-y-2.5"></div>
+
+    </div>
+
+    
+    <div id="tableViewContainer" class="hidden space-y-4">
+      
+      
+      <div class="bg-white border border-slate-200 rounded-2xl p-2 shadow-xs overflow-x-auto">
+        <div id="sheetTabsContainer" class="flex items-center gap-1.5 min-w-max"></div>
+      </div>
+
+      
+      <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
+        <div class="overflow-x-auto">
+          <table class="w-full text-right text-sm">
+            <thead id="tableHead" class="bg-slate-50 border-b border-slate-200 text-xs font-bold text-slate-700"></thead>
+            <tbody id="tableBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  
+  <div id="eventModal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 hidden">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-100 space-y-4 animate-in fade-in zoom-in-95 duration-150">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <div>
+          <span id="modalDayOfWeek" class="text-xs font-bold text-teal-600 bg-teal-50 px-2.5 py-1 rounded-full border border-teal-200"></span>
+          <h3 id="modalDateTitle" class="text-xl font-black text-slate-900 mt-1"></h3>
+        </div>
+        <button onclick="closeModal()" class="p-2 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+      </div>
+
+      <div id="modalEventsList" class="space-y-2.5 max-h-[60vh] overflow-y-auto pr-1"></div>
+
+      <div class="pt-3 border-t border-slate-100 flex justify-end">
+        <button onclick="closeModal()" class="px-5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl text-xs transition">
+          סגור
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    
+    
+    
+    var allSheetsData = [];
+    var activeTab = 'calendar'; 
+    var selectedSheetIndex = 0;
+    
+    var currentYear = 2026;
+    var currentMonth = 8; 
+
+    var filterGrade = '';
+    var filterClass = '';
+    var filterSubject = '';
+    var filterSearch = '';
+    var selectedMobileIso = ''; 
+
+    var GRADE_CLASSES = {
+      'י׳': ['י׳1', 'י׳2', 'י׳3', 'י׳4', 'י׳5', 'י׳6', 'י׳7', 'י׳8'],
+      'י״א': ['י״א1', 'י״א2', 'י״א3', 'י״א4', 'י״א5', 'י״א6', 'י״א7', 'י״א8', 'י״א9'],
+      'י״ב': ['י״ב1', 'י״ב2', 'י״ב3', 'י״ב4', 'י״ב5']
+    };
+
+    var HEBREW_MONTH_NAMES = [
+      'ינואר', 'פברואר', 'מרץ', 'אפריל', 'מאי', 'יוני',
+      'יולי', 'אוגוסט', 'ספטמבר', 'אוקטובר', 'נובמבר', 'דצמבר'
+    ];
+
+    
+    
+    
+    window.addEventListener('DOMContentLoaded', function() {
+      
+      var now = new Date();
+      if (now.getFullYear() === 2026 || now.getFullYear() === 2027) {
+        currentYear = now.getFullYear();
+        currentMonth = now.getMonth();
+      }
+      loadData(false);
+    });
+
+    function setLoadingBanner(show) {
+      var banner = document.getElementById('loadingBanner');
+      if (banner) banner.classList.toggle('hidden', !show);
+    }
+
+    function loadData(forceRefresh) {
+      document.getElementById('lastUpdatedText').innerText = 'מרענן נתונים...';
+      setLoadingBanner(true);
+      
+      
+      fetch(forceRefresh ? '/api/calendar?force=true' : '/api/calendar')
+        .then(function(res) {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res.json();
+        })
+        .then(function(data) {
+          if (!data.sheets || data.sheets.length === 0) throw new Error('empty data');
+          showCalendarData(data, '');
+          try {
+            localStorage.setItem(SAVED_DATA_KEY, JSON.stringify(data));
+          } catch (e) {
+            console.warn(e);
+          }
+        })
+        .catch(function(err) {
+          console.error(err);
+          var saved = null;
+          try {
+            saved = JSON.parse(localStorage.getItem(SAVED_DATA_KEY));
+          } catch (e) {
+            console.warn(e);
+          }
+          if (saved && saved.sheets) {
+            showCalendarData(saved, ' - נתונים שמורים, הרענון נכשל');
+          } else {
+            document.getElementById('lastUpdatedText').innerText = 'שגיאה בטעינה, נסו לרענן';
+          }
+        })
+        .then(function() {
+          setLoadingBanner(false);
+        });
+    }
+
+    // העותק האחרון שנטען בהצלחה בדפדפן הזה, למקרה שהטעינה נכשלת
+    var SAVED_DATA_KEY = 'arens_exam_calendar_data';
+
+    function showCalendarData(data, note) {
+      allSheetsData = data.sheets;
+      document.getElementById('lastUpdatedText').innerText = formatDateTime(data.lastUpdated) + note;
+      renderApp();
+    }
+
+    function formatDateTime(iso) {
+      if (!iso) return 'עודכן זה עתה';
+      try {
+        var d = new Date(iso);
+        return d.toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' }) + ' (' + d.toLocaleDateString('he-IL') + ')';
+      } catch(e) {
+        return iso;
+      }
+    }
+
+    
+    
+    
+    function switchMainTab(tab) {
+      activeTab = tab;
+      var calBtn = document.getElementById('tabCalendarBtn');
+      var tblBtn = document.getElementById('tabTableBtn');
+      var calContainer = document.getElementById('calendarViewContainer');
+      var tblContainer = document.getElementById('tableViewContainer');
+
+      if (tab === 'calendar') {
+        calBtn.className = 'px-3.5 py-1.5 rounded-lg bg-teal-700 text-white transition';
+        tblBtn.className = 'px-3.5 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition';
+        calContainer.classList.remove('hidden');
+        tblContainer.classList.add('hidden');
+        renderCalendar();
+      } else {
+        tblBtn.className = 'px-3.5 py-1.5 rounded-lg bg-teal-700 text-white transition';
+        calBtn.className = 'px-3.5 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition';
+        tblContainer.classList.remove('hidden');
+        calContainer.classList.add('hidden');
+        renderTableView();
+      }
+    }
+
+    
+    
+    
+    function setGradeFilter(grade) {
+      filterGrade = grade;
+      filterClass = '';
+
+      
+      document.querySelectorAll('.grade-btn').forEach(function(btn) {
+        if (btn.getAttribute('data-grade') === (grade || 'all')) {
+          btn.classList.add('active');
+        } else {
+          btn.classList.remove('active');
+        }
+      });
+
+      
+      var classWrapper = document.getElementById('classFilterWrapper');
+      var classContainer = document.getElementById('classButtonsContainer');
+      classContainer.innerHTML = '';
+
+      if (grade && GRADE_CLASSES[grade]) {
+        classWrapper.classList.remove('hidden');
+        var classes = GRADE_CLASSES[grade];
+        classes.forEach(function(cls) {
+          var b = document.createElement('button');
+          b.className = 'class-btn';
+          b.innerText = cls;
+          b.onclick = function() { setClassFilter(cls); };
+          classContainer.appendChild(b);
+        });
+      } else {
+        classWrapper.classList.add('hidden');
+      }
+
+      updateActiveFiltersBadge();
+      renderApp();
+    }
+
+    function setClassFilter(cls) {
+      filterClass = (filterClass === cls) ? '' : cls;
+      document.querySelectorAll('.class-btn').forEach(function(btn) {
+        if (btn.innerText === filterClass) {
+          btn.classList.add('active');
+        } else {
+          btn.classList.remove('active');
+        }
+      });
+      updateActiveFiltersBadge();
+      renderApp();
+    }
+
+    function setSubjectFilter(subj) {
+      filterSubject = subj;
+      updateActiveFiltersBadge();
+      renderApp();
+    }
+
+    function handleSearch(val) {
+      filterSearch = val.trim().toLowerCase();
+      updateActiveFiltersBadge();
+      renderApp();
+    }
+
+    function resetFilters() {
+      filterGrade = '';
+      filterClass = '';
+      filterSubject = '';
+      filterSearch = '';
+      document.getElementById('searchInput').value = '';
+      document.getElementById('subjectSelect').value = '';
+      setGradeFilter('');
+    }
+
+    function updateActiveFiltersBadge() {
+      var badge = document.getElementById('activeFiltersRow');
+      var text = document.getElementById('activeFiltersText');
+      var parts = [];
+      if (filterGrade) parts.push('שכבה: ' + filterGrade);
+      if (filterClass) parts.push('כיתה: ' + filterClass);
+      if (filterSubject) parts.push('מקצוע: ' + filterSubject);
+      if (filterSearch) parts.push('חיפוש: "' + filterSearch + '"');
+
+      if (parts.length > 0) {
+        badge.classList.remove('hidden');
+        text.innerText = parts.join(' | ');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    
+    
+    
+    function changeMonth(delta) {
+      currentMonth += delta;
+      if (currentMonth > 11) {
+        currentMonth = 0;
+        currentYear++;
+      } else if (currentMonth < 0) {
+        currentMonth = 11;
+        currentYear--;
+      }
+      renderCalendar();
+    }
+
+    function goToToday() {
+      var now = new Date();
+      currentYear = now.getFullYear();
+      currentMonth = now.getMonth();
+      renderCalendar();
+    }
+
+    
+    
+    
+    function getAllFlatEvents() {
+      var events = [];
+      if (!allSheetsData || allSheetsData.length === 0) return events;
+
+      var eventsByDateAndText = {};
+
+      allSheetsData.forEach(function(sheet) {
+        if (sheet.type === 'calendar' && sheet.days) {
+          sheet.days.forEach(function(day) {
+            if (day.events && day.events.length > 0) {
+              var dayDateKey = day.isoDate || day.formattedDate;
+              if (!dayDateKey) return;
+
+              day.events.forEach(function(ev) {
+                if (!ev.text || !ev.text.trim()) return;
+                var rawText = ev.text.trim();
+                var normText = rawText.replace(/[\u05F3\u05F4'"״׳\s\-]/g, '').toLowerCase();
+
+                var isHol = (ev.category === 'holiday' || isHolidayText(rawText) || ev.grade === 'כל השכבות' || ev.columnName === 'כל השכבות');
+
+                var evGrade = ev.grade || '';
+                if (!evGrade || evGrade === sheet.name) {
+                  evGrade = ev.columnName || sheet.name || '';
+                }
+                var stdGrade = isHol ? 'כל השכבות' : normalizeGradeKey(evGrade);
+
+                
+                var groupKey = dayDateKey + '___' + normText;
+                var existing = eventsByDateAndText[groupKey];
+
+                if (existing) {
+                  
+                  if (stdGrade && existing.grades.indexOf(stdGrade) === -1) {
+                    existing.grades.push(stdGrade);
+                  }
+                  if (existing.grade !== 'כל השכבות') {
+                    if (existing.grades.length >= 3 || stdGrade === 'כל השכבות') {
+                      existing.grade = 'כל השכבות';
+                    } else if (existing.grades.length > 1) {
+                      existing.grade = existing.grades.map(function(g) {
+                        return g === 'יב' ? 'שכבה י״ב' : (g === 'יא' ? 'שכבה י״א' : 'שכבה י׳');
+                      }).join(', ');
+                    }
+                  }
+                  return; 
+                }
+
+                var initialGrades = [];
+                if (stdGrade && stdGrade !== 'כל השכבות') {
+                  initialGrades.push(stdGrade);
+                } else if (stdGrade === 'כל השכבות') {
+                  initialGrades.push('י', 'יא', 'יב');
+                }
+
+                var newEv = {
+                  id: ev.id || ('ev_' + dayDateKey + '_' + events.length),
+                  text: rawText,
+                  columnName: ev.columnName,
+                  grade: isHol ? 'כל השכבות' : (ev.grade || ev.columnName || ''),
+                  grades: initialGrades,
+                  category: isHol ? 'holiday' : (ev.category || 'general'),
+                  categoryLabel: isHol ? 'חופשה / חג' : (ev.categoryLabel || 'אירוע'),
+                  sheetName: sheet.name,
+                  dayOfWeek: day.dayOfWeek,
+                  formattedDate: day.formattedDate,
+                  isoDate: day.isoDate,
+                  isHoliday: isHol
+                };
+
+                eventsByDateAndText[groupKey] = newEv;
+                events.push(newEv);
+              });
+            }
+          });
+        }
+      });
+      return mergeNearDuplicates(events);
+    }
+
+    
+    
+    function nearDupKey(text) {
+      return String(text || '').toLowerCase().replace(/[^0-9a-zא-ת]/g, '');
+    }
+
+    function isNearDuplicate(a, b) {
+      var x = nearDupKey(a.text);
+      var y = nearDupKey(b.text);
+      var shorter = Math.min(x.length, y.length);
+      if (shorter < 20) return false;
+      var i = 0;
+      while (i < shorter && x.charAt(i) === y.charAt(i)) i++;
+      
+      if (i < 20 || i < shorter * 0.8) return false;
+      
+      var rest = (x.length < y.length ? x : y).slice(i);
+      return !/[0-9]/.test(rest);
+    }
+
+    function mergeNearDuplicates(events) {
+      var result = [];
+      var byDate = {};
+      events.forEach(function(ev) {
+        var dateKey = ev.isoDate || ev.formattedDate;
+        var sameDay = byDate[dateKey] || (byDate[dateKey] = []);
+        var twin = null;
+        for (var k = 0; k < sameDay.length; k++) {
+          var r = sameDay[k];
+          if (r.sheetName !== ev.sheetName && r.isHoliday === ev.isHoliday && isNearDuplicate(r, ev)) {
+            twin = r;
+            break;
+          }
+        }
+        if (!twin) {
+          sameDay.push(ev);
+          result.push(ev);
+          return;
+        }
+        if (ev.text.length > twin.text.length) twin.text = ev.text;
+        (ev.grades || []).forEach(function(g) {
+          if (twin.grades.indexOf(g) === -1) twin.grades.push(g);
+        });
+        if (twin.grade !== 'כל השכבות') {
+          if (twin.grades.length >= 3) {
+            twin.grade = 'כל השכבות';
+          } else if (twin.grades.length > 1) {
+            twin.grade = twin.grades.map(function(g) {
+              return g === 'יב' ? 'שכבה י״ב' : (g === 'יא' ? 'שכבה י״א' : 'שכבה י׳');
+            }).join(', ');
+          }
+        }
+      });
+      return result;
+    }
+
+    function normalizeGradeKey(str) {
+      if (!str) return '';
+      var s = String(str).replace(/[\u05F3\u05F4'"״׳\s\-]/g, '');
+      if (s.indexOf('יב') !== -1 || s === '12') return 'יב';
+      if (s.indexOf('יא') !== -1 || s === '11') return 'יא';
+      if (s.indexOf('שכבהי') !== -1 || s === 'י' || s.indexOf('יוד') !== -1 || s === '10') return 'י';
+      return s;
+    }
+
+    
+    function gradeLabelFor(ev) {
+      return filterGrade ? 'שכבה ' + filterGrade : ev.grade;
+    }
+
+    
+    var SUBJECT_ALIASES = {
+      'מדעי המחשב': ['מדעי המחשב', 'מדעי מחשב', 'מדמח', 'הנדסת תוכנה'],
+      'חינוך גופני': ['חינוך גופני', 'חנג'],
+      'ביולוגיה': ['ביולוגיה', 'ביוחקר'],
+      'מדעי החברה': ['מדעי החברה', 'מדעח'],
+      'סייברגאוגרפיה': ['סייברגאוגרפיה', 'סייבר גאוגרפיה', 'סייבר-גאוגרפיה', 'סייברגיאוגרפיה', 'סייבר גיאוגרפיה'],
+      'ניהול כלכלה': ['ניהול כלכלה', 'ניהול וכלכלה', 'כלכלה'],
+      'תיאטרון': ['תיאטרון', 'תאטרון'],
+      'מידע ונתונים': ['מידע ונתונים', 'data analyst']
+    };
+
+    
+    var BASKETS_BY_GRADE = {
+      'י': {
+        'א': ['כימיה', 'פיזיקה', 'סייברגאוגרפיה', 'ניהול כלכלה', 'מדעי החברה', 'חינוך גופני', 'תיאטרון'],
+        'ב': ['כימיה', 'מידע ונתונים', 'ביולוגיה', 'ניהול כלכלה', 'מדעי החברה', 'מדעי המחשב', 'ערבית', 'סייברגאוגרפיה']
+      },
+      'יא': {
+        'א': ['כימיה', 'ביולוגיה', 'מדעי החברה', 'סוציולוגיה', 'פסיכולוגיה', 'ניהול כלכלה', 'סייברגאוגרפיה', 'פיזיקה', 'תיאטרון', 'מדעי המחשב'],
+        'ב': ['כימיה', 'חינוך גופני', 'מידע ונתונים', 'סייברגאוגרפיה', 'ביולוגיה', 'מדעי המחשב', 'ערבית', 'מדעי החברה', 'סוציולוגיה', 'פסיכולוגיה', 'ניהול כלכלה']
+      },
+      'יב': {
+        'א': ['כימיה', 'ביולוגיה', 'מדעי החברה', 'סוציולוגיה', 'פסיכולוגיה', 'סייברגאוגרפיה', 'פיזיקה', 'תיאטרון'],
+        'ב': ['כימיה', 'חינוך גופני', 'מידע ונתונים', 'סייברגאוגרפיה', 'ביולוגיה', 'מדעי המחשב', 'ערבית', 'מדעי החברה', 'סוציולוגיה', 'פסיכולוגיה']
+      }
+    };
+
+    function eventGradeKeys(ev) {
+      if (ev.isHoliday || ev.category === 'holiday') return [];
+      if (ev.grades && ev.grades.length) return ev.grades;
+      var g = normalizeGradeKey(ev.grade);
+      return g ? [g] : [];
+    }
+
+    function getBasketLetter(text) {
+      var t = String(text || '').replace(/["״'׳]/g, '');
+      var match = t.match(/(^|[^א-ת])(אשכול|סל)\s*([אב])(?![א-ת])/);
+      return match ? match[3] : '';
+    }
+
+    function textMentionsSubject(normText, subject) {
+      return (SUBJECT_ALIASES[subject] || [subject]).some(function(a) {
+        return normText.indexOf(normalizeSubjectText(a)) !== -1;
+      });
+    }
+
+    function isBasketMatch(ev, subject) {
+      if (!subject) return false;
+      var letter = getBasketLetter(ev.text);
+      if (!letter) return false;
+      
+      var t = normalizeSubjectText(ev.text.replace(/\([^)]*\)/g, ' '));
+      return eventGradeKeys(ev).some(function(g) {
+        var list = BASKETS_BY_GRADE[g] && BASKETS_BY_GRADE[g][letter];
+        if (!list) return false;
+        
+        var mentioned = list.filter(function(s) { return textMentionsSubject(t, s); });
+        if (mentioned.length) list = mentioned;
+        return subject === 'מורחבים' || list.indexOf(subject) !== -1;
+      });
+    }
+
+    
+    function eventDisplayText(ev) {
+      if (filterSubject && filterSubject !== 'מורחבים' && isBasketMatch(ev, filterSubject)) {
+        return ev.text + ' / ' + filterSubject;
+      }
+      return ev.text;
+    }
+
+    function normalizeSubjectText(str) {
+      return String(str || '').toLowerCase().replace(/["״'׳]/g, '');
+    }
+
+    function isHolidayText(text) {
+      if (!text) return false;
+      var t = text.trim().toLowerCase();
+      var holidayKeywords = [
+        'חופש', 'חופשת', 'חג', 'ערב חג', 'ראש השנה', 'ר"ה', 'ר״ה', 'ראהש', 'סוכות',
+        'יוה"כ', 'יוה״כ', 'כיפור', 'חנוכה', 'פורים', 'פסח', 'שבועות', 'שבתון',
+        'יום הזיכרון', 'יום השואה', 'יום העצמאות', 'צום', 'הושענא רבה',
+        'שמחת תורה', 'יום כיפור', 'אסרו חג', 'ל"ג בעומר', 'ל״ג בעומר'
+      ];
+      return holidayKeywords.some(function(k) { return t.indexOf(k) !== -1; });
+    }
+
+    function isEventMatch(ev) {
+      var isHoliday = (ev.category === 'holiday' || isHolidayText(ev.text) || ev.grade === 'כל השכבות' || ev.isHoliday);
+
+      
+      if (filterGrade) {
+        if (!isHoliday) {
+          var targetGrade = normalizeGradeKey(filterGrade);
+          var evGrade = normalizeGradeKey(ev.grade);
+          var evCol = normalizeGradeKey(ev.columnName);
+          var evSheet = normalizeGradeKey(ev.sheetName);
+          var evText = normalizeGradeKey(ev.text);
+
+          var matches = (ev.grades && ev.grades.indexOf(targetGrade) !== -1) ||
+                        (evGrade === targetGrade) ||
+                        (evCol === targetGrade) ||
+                        (evSheet === targetGrade) ||
+                        (evText.indexOf('שכבה' + targetGrade) !== -1) ||
+                        (evText.indexOf('כיתה' + targetGrade) !== -1);
+
+          if (!matches) return false;
+        }
+      }
+
+      
+      if (filterClass) {
+        if (!isHoliday) {
+          var normClass = filterClass.replace(/[\u05F3\u05F4'"״׳\s\-]/g, '');
+          var combinedCls = ((ev.sheetName || '') + ' ' + (ev.columnName || '') + ' ' + (ev.text || '')).replace(/[\u05F3\u05F4'"״׳\s\-]/g, '');
+          
+          var classGrade = normClass.indexOf('יב') !== -1 ? 'יב' : (normClass.indexOf('יא') !== -1 ? 'יא' : 'י');
+          var evGrade = normalizeGradeKey(ev.grade) || normalizeGradeKey(ev.columnName);
+
+          var isNachshonMatch = false;
+          if (normClass === 'יא2' && (combinedCls.indexOf('נחשוניא') !== -1 || combinedCls.indexOf('נחשוןיא2') !== -1)) {
+            isNachshonMatch = true;
+          } else if (normClass === 'י2' && combinedCls.indexOf('נחשוני') !== -1 && combinedCls.indexOf('נחשוניא') === -1) {
+            isNachshonMatch = true;
+          }
+
+          var matchesCls = combinedCls.indexOf(normClass) !== -1 ||
+                           isNachshonMatch ||
+                           (evGrade === classGrade && !combinedCls.match(/י[אב]?\d/)) ||
+                           (ev.grades && ev.grades.indexOf(classGrade) !== -1 && !combinedCls.match(/י[אב]?\d/));
+          if (!matchesCls) return false;
+        }
+      }
+
+      
+      if (filterSubject) {
+        if (isHoliday) return false;
+        
+        var t = normalizeSubjectText(ev.text);
+        if (isBasketMatch(ev, filterSubject)) {
+          
+        } else if (filterSubject === 'מורחבים') {
+          var extendedMarkers = ['מדעי המחשב', 'מדמח', 'ביולוגיה', 'פיזיקה', 'ספרות מורחב', 'ספרות מוגבר', 'פסיכולוגיה', 'סוציולוגיה', 'ערבית', 'מוגברים', 'מורחבים'];
+          var hasExt = extendedMarkers.some(function(m) { return t.includes(m); });
+          if (!hasExt) return false;
+        } else if (filterSubject === 'ביולוגיה') {
+          if (!t.includes('ביולוגיה') && !t.includes('מעבדה בביולוגיה') && !t.includes('ביולוגיה מעבדה') && !t.includes('מ. ביולוגיה') && !t.includes('מ.ביולוגיה') && !t.includes('מבוא לביולוגיה')) {
+            return false;
+          }
+        } else {
+          var aliases = (SUBJECT_ALIASES[filterSubject] || [filterSubject]).map(normalizeSubjectText);
+          if (!aliases.some(function(a) { return t.includes(a); })) return false;
+        }
+      }
+
+      
+      if (filterSearch) {
+        var allText = normalizeSubjectText((ev.text || '') + ' ' + (ev.columnName || '') + ' ' + (ev.grade || ''));
+        if (!allText.includes(normalizeSubjectText(filterSearch))) return false;
+      }
+
+      return true;
+    }
+
+    
+    
+    
+    function renderCalendar() {
+      document.getElementById('calendarMonthTitle').innerText = HEBREW_MONTH_NAMES[currentMonth] + ' ' + currentYear;
+      
+      var grid = document.getElementById('calendarGrid');
+      grid.innerHTML = '';
+      var isMobile = isMobileView();
+      grid.classList.toggle('is-mobile', isMobile);
+      var mobileDays = [];
+
+      var firstDay = new Date(currentYear, currentMonth, 1);
+      var lastDay = new Date(currentYear, currentMonth + 1, 0);
+      var totalDays = lastDay.getDate();
+
+      
+      var startDayIndex = firstDay.getDay(); 
+      if (startDayIndex === 6) startDayIndex = 0; 
+
+      
+      for (var b = 0; b < startDayIndex; b++) {
+        var blank = document.createElement('div');
+        blank.className = 'cal-cell bg-slate-50/50 p-2 min-h-[120px]';
+        grid.appendChild(blank);
+      }
+
+      var allEvents = getAllFlatEvents();
+      var monthEventsCount = 0;
+
+      for (var d = 1; d <= totalDays; d++) {
+        var thisDate = new Date(currentYear, currentMonth, d);
+        var dayOfWeek = thisDate.getDay();
+        if (dayOfWeek === 6) continue; 
+
+        var isoMonth = (currentMonth + 1 < 10) ? '0' + (currentMonth + 1) : (currentMonth + 1);
+        var isoDay = (d < 10) ? '0' + d : d;
+        var isoStr = currentYear + '-' + isoMonth + '-' + isoDay;
+        var fmtStr = d + '/' + (currentMonth + 1) + '/' + currentYear;
+
+        
+        var rawDayEvents = allEvents.filter(function(e) {
+          return (e.isoDate === isoStr || e.formattedDate === fmtStr) && isEventMatch(e);
+        });
+
+        
+        var dayEvents = [];
+        var seenDayKeys = {};
+        rawDayEvents.forEach(function(ev) {
+          var isHol = (ev.category === 'holiday' || isHolidayText(ev.text) || ev.grade === 'כל השכבות' || ev.isHoliday);
+          var normText = ev.text.replace(/[\u05F3\u05F4'"״׳\s\-]/g, '').toLowerCase();
+          var normGrade = isHol ? 'all' : normalizeGradeKey(ev.grade);
+          var dedupeKey = normText + '___' + normGrade;
+
+          if (seenDayKeys[dedupeKey]) return;
+          seenDayKeys[dedupeKey] = true;
+
+          if (isHol) {
+            dayEvents.push(Object.assign({}, ev, { grade: '' }));
+          } else {
+            dayEvents.push(ev);
+          }
+        });
+
+        monthEventsCount += dayEvents.length;
+
+        if (isMobile) {
+          var nowM = new Date();
+          var dayInfo = {
+            iso: isoStr,
+            label: fmtStr,
+            dayOfWeek: dayOfWeek,
+            isToday: (nowM.getDate() === d && nowM.getMonth() === currentMonth && nowM.getFullYear() === currentYear),
+            events: dayEvents
+          };
+          mobileDays.push(dayInfo);
+          grid.appendChild(buildMobileCell(d, dayInfo));
+          continue;
+        }
+
+        var cell = document.createElement('div');
+        cell.className = 'cal-cell p-2 min-h-[120px] border-b border-slate-100 flex flex-col justify-between cursor-pointer';
+        
+        
+        var now = new Date();
+        var isToday = (now.getDate() === d && now.getMonth() === currentMonth && now.getFullYear() === currentYear);
+
+        
+        var topRow = document.createElement('div');
+        topRow.className = 'flex items-center justify-between mb-1.5';
+        
+        var dateNum = document.createElement('span');
+        dateNum.className = isToday 
+          ? 'w-7 h-7 rounded-full bg-teal-600 text-white font-black text-xs flex items-center justify-center shadow-xs' 
+          : 'text-xs font-black text-slate-700';
+        dateNum.innerText = d;
+        topRow.appendChild(dateNum);
+
+        if (dayEvents.length > 0) {
+          var countBadge = document.createElement('span');
+          countBadge.className = 'text-[10px] font-bold text-slate-400 bg-slate-100 px-1.5 py-0.5 rounded-full';
+          countBadge.innerText = dayEvents.length;
+          topRow.appendChild(countBadge);
+        }
+
+        cell.appendChild(topRow);
+
+        
+        var eventsList = document.createElement('div');
+        eventsList.className = 'space-y-1 flex-1 overflow-hidden';
+
+        var maxVisible = 3;
+        dayEvents.slice(0, maxVisible).forEach(function(ev) {
+          var chip = document.createElement('div');
+          var isHol = (ev.category === 'holiday' || isHolidayText(ev.text) || ev.grade === 'כל השכבות');
+          var catClass = isHol ? 'holiday' : (ev.category || 'general');
+          if (ev.text.includes('בגרות')) catClass = 'bagrut';
+          chip.className = 'event-chip ' + catClass;
+          
+          
+          var shownGrade = gradeLabelFor(ev);
+          var gradePill = (!isHol && shownGrade && shownGrade !== 'כל השכבות') ? '<span class="opacity-75 font-bold ml-1">[' + escapeHtml(shownGrade) + ']</span>' : '';
+          chip.innerHTML = gradePill + escapeHtml(eventDisplayText(ev));
+          eventsList.appendChild(chip);
+        });
+
+        if (dayEvents.length > maxVisible) {
+          var more = document.createElement('div');
+          more.className = 'text-[10.5px] font-bold text-teal-700 hover:underline pt-0.5';
+          more.innerText = '+ עוד ' + (dayEvents.length - maxVisible) + ' אירועים...';
+          eventsList.appendChild(more);
+        }
+
+        cell.appendChild(eventsList);
+
+        
+        (function(dateLabel, events) {
+          cell.onclick = function() {
+            openModal(dateLabel, events);
+          };
+        })(fmtStr, dayEvents);
+
+        grid.appendChild(cell);
+      }
+
+      if (isMobile) {
+        renderMobileDayPanel(grid, mobileDays);
+      } else {
+        document.getElementById('mobileDayPanel').classList.add('hidden');
+      }
+
+      document.getElementById('eventsCountBadge').innerText = monthEventsCount + ' אירועים בסינון הנוכחי';
+    }
+
+    
+    
+    
+    function renderTableView() {
+      var tabsContainer = document.getElementById('sheetTabsContainer');
+      tabsContainer.innerHTML = '';
+
+      if (!allSheetsData || allSheetsData.length === 0) return;
+
+      allSheetsData.forEach(function(sheet, idx) {
+        var btn = document.createElement('button');
+        btn.className = (idx === selectedSheetIndex)
+          ? 'px-4 py-2 rounded-xl bg-slate-900 text-white font-bold text-xs transition shadow-xs'
+          : 'px-4 py-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 font-bold text-xs transition';
+        btn.innerText = sheet.name;
+        btn.onclick = function() {
+          selectedSheetIndex = idx;
+          renderTableView();
+        };
+        tabsContainer.appendChild(btn);
+      });
+
+      var currentSheet = allSheetsData[selectedSheetIndex];
+      var head = document.getElementById('tableHead');
+      var body = document.getElementById('tableBody');
+      head.innerHTML = '';
+      body.innerHTML = '';
+
+      if (!currentSheet) return;
+
+      if (currentSheet.type === 'special_classes') {
+        
+        head.innerHTML = '<tr>' +
+          '<th class="py-3 px-4">שכבה</th>' +
+          '<th class="py-3 px-4">מקצוע</th>' +
+          '<th class="py-3 px-4">רמה</th>' +
+          '<th class="py-3 px-4">מורה</th>' +
+          '<th class="py-3 px-4">יום</th>' +
+          '<th class="py-3 px-4">שעה</th>' +
+          '<th class="py-3 px-4">מיקום</th>' +
+          '</tr>';
+
+        (currentSheet.classes || []).forEach(function(c) {
+          var row = document.createElement('tr');
+          row.className = 'hover:bg-slate-50 transition';
+          row.innerHTML = 
+            '<td class="py-2.5 px-4 font-bold text-slate-800">' + escapeHtml(c.grade) + '</td>' +
+            '<td class="py-2.5 px-4 font-semibold text-teal-700">' + escapeHtml(c.subject) + '</td>' +
+            '<td class="py-2.5 px-4 text-slate-600">' + escapeHtml(c.level) + '</td>' +
+            '<td class="py-2.5 px-4 text-slate-700">' + escapeHtml(c.teacher) + '</td>' +
+            '<td class="py-2.5 px-4 font-semibold text-slate-800">' + escapeHtml(c.day) + '</td>' +
+            '<td class="py-2.5 px-4 font-mono text-slate-600">' + escapeHtml(c.hour) + '</td>' +
+            '<td class="py-2.5 px-4 text-slate-500">' + escapeHtml(c.location) + '</td>';
+          body.appendChild(row);
+        });
+      } else {
+        
+        var cols = currentSheet.columns || [];
+        var ths = '<tr><th class="py-3 px-4 w-32">תאריך ויום</th>';
+        cols.forEach(function(col) {
+          ths += '<th class="py-3 px-4">' + escapeHtml(col.name) + '</th>';
+        });
+        ths += '</tr>';
+        head.innerHTML = ths;
+
+        (currentSheet.days || []).forEach(function(day) {
+          var row = document.createElement('tr');
+          row.className = 'hover:bg-slate-50 transition';
+          
+          var tds = '<td class="py-3 px-4 font-bold text-slate-800 border-l border-slate-100">' +
+            escapeHtml(day.rawDate || day.formattedDate) + 
+            (day.dayOfWeek ? ' (' + day.dayOfWeek + ')' : '') +
+            '</td>';
+
+          cols.forEach(function(col) {
+            var cellEvents = (day.events || []).filter(function(e) {
+              return e.columnName === col.name && isEventMatch(e);
+            });
+
+            tds += '<td class="py-2 px-3 align-top">';
+            cellEvents.forEach(function(ev) {
+              var catClass = ev.category || 'general';
+              if (ev.text.includes('בגרות')) catClass = 'bagrut';
+              tds += '<div class="event-chip ' + catClass + '">' + escapeHtml(ev.text) + '</div>';
+            });
+            tds += '</td>';
+          });
+
+          row.innerHTML = tds;
+          body.appendChild(row);
+        });
+      }
+    }
+
+    
+    
+    
+    function openModal(dateLabel, rawEvents) {
+      var modal = document.getElementById('eventModal');
+      
+      
+      var events = [];
+      var seenHol = {};
+      (rawEvents || []).forEach(function(ev) {
+        var isHol = (ev.category === 'holiday' || isHolidayText(ev.text) || ev.grade === 'כל השכבות');
+        if (isHol) {
+          var k = ev.text.replace(/[\u05F3\u05F4'"״׳\s\-]/g, '');
+          if (seenHol[k]) return;
+          seenHol[k] = true;
+          events.push(Object.assign({}, ev, { grade: 'כלל בית ספרי' }));
+        } else {
+          events.push(ev);
+        }
+      });
+
+      document.getElementById('modalDateTitle').innerText = 'אירועים ומבחנים לתאריך: ' + dateLabel;
+      document.getElementById('modalDayOfWeek').innerText = events.length + ' אירועים';
+      
+      var list = document.getElementById('modalEventsList');
+      list.innerHTML = '';
+
+      if (!events || events.length === 0) {
+        list.innerHTML = '<div class="text-center py-6 text-slate-400 font-medium text-sm">אין אירועים רשומים ביום זה לפי הסינון</div>';
+      } else {
+        events.forEach(function(ev) {
+          var card = document.createElement('div');
+          var isHol = (ev.category === 'holiday' || isHolidayText(ev.text) || ev.grade === 'כלל בית ספרי');
+          var cat = isHol ? 'holiday' : (ev.category || 'general');
+          var catColor = (cat === 'exam') ? 'bg-rose-50 border-rose-200 text-rose-800' :
+                         (cat === 'holiday') ? 'bg-amber-50 border-amber-200 text-amber-800' :
+                         (cat === 'event') ? 'bg-sky-50 border-sky-200 text-sky-800' :
+                         'bg-slate-50 border-slate-200 text-slate-800';
+
+          card.className = 'p-3.5 rounded-2xl border ' + catColor + ' space-y-1.5';
+          var gradeBadge = isHol
+            ? '<span class="px-2 py-0.5 rounded-md bg-white/80 border border-current">כלל בית ספרי</span>'
+            : (gradeLabelFor(ev) ? '<span class="px-2 py-0.5 rounded-md bg-white/80 border border-current">' + escapeHtml(gradeLabelFor(ev)) + '</span>' : '');
+
+          card.innerHTML = 
+            '<div class="flex items-center justify-between text-xs font-bold">' +
+              '<span>' + escapeHtml(isHol ? 'חופשה / חג' : (ev.categoryLabel || 'אירוע')) + '</span>' +
+              gradeBadge +
+            '</div>' +
+            '<div class="text-sm font-black text-slate-900 leading-snug">' + escapeHtml(eventDisplayText(ev)) + '</div>' +
+            (ev.sheetName ? '<div class="text-[11px] text-slate-500 font-medium">כרטיסייה: ' + escapeHtml(ev.sheetName) + '</div>' : '');
+          list.appendChild(card);
+        });
+      }
+
+      modal.classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('eventModal').classList.add('hidden');
+    }
+
+    
+    
+    
+    function isMobileView() {
+      return window.innerWidth < 640;
+    }
+
+    var lastMobileState = isMobileView();
+    window.addEventListener('resize', function() {
+      var nowMobile = isMobileView();
+      if (nowMobile !== lastMobileState && activeTab === 'calendar') {
+        renderCalendar();
+      }
+      lastMobileState = nowMobile;
+    });
+
+    function buildMobileCell(d, dayInfo) {
+      var cell = document.createElement('button');
+      cell.type = 'button';
+      cell.className = 'cal-cell m-cell' + (dayInfo.isToday ? ' today' : '');
+      cell.setAttribute('data-iso', dayInfo.iso);
+
+      var num = document.createElement('span');
+      num.className = 'm-num';
+      num.innerText = d;
+      cell.appendChild(num);
+
+      
+      var dots = document.createElement('span');
+      dots.className = 'm-dots';
+      var seenCats = {};
+      dayInfo.events.forEach(function(ev) {
+        var cat = (ev.category === 'holiday' || ev.isHoliday) ? 'holiday' : (ev.category || 'general');
+        if (seenCats[cat]) return;
+        seenCats[cat] = true;
+        var dot = document.createElement('span');
+        dot.className = 'm-dot ' + cat;
+        dots.appendChild(dot);
+      });
+      cell.appendChild(dots);
+
+      cell.onclick = function() {
+        selectedMobileIso = dayInfo.iso;
+        renderCalendar();
+      };
+      return cell;
+    }
+
+    function renderMobileDayPanel(grid, mobileDays) {
+      var panel = document.getElementById('mobileDayPanel');
+      if (mobileDays.length === 0) {
+        panel.classList.add('hidden');
+        return;
+      }
+
+      
+      var selected = null;
+      mobileDays.forEach(function(di) { if (di.iso === selectedMobileIso) selected = di; });
+      if (!selected) mobileDays.forEach(function(di) { if (!selected && di.isToday) selected = di; });
+      if (!selected) mobileDays.forEach(function(di) { if (!selected && di.events.length > 0) selected = di; });
+      if (!selected) selected = mobileDays[0];
+
+      var selCell = grid.querySelector('[data-iso="' + selected.iso + '"]');
+      if (selCell) selCell.classList.add('selected');
+
+      var dayNames = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שבת'];
+      var html = '<div class="text-sm font-black text-slate-900 px-1">יום ' + dayNames[selected.dayOfWeek] + ' ' + escapeHtml(selected.label) + '</div>';
+      if (selected.events.length === 0) {
+        html += '<div class="bg-white border border-slate-200 rounded-2xl p-4 text-center text-sm text-slate-400 font-medium">אין אירועים ביום זה לפי הסינון</div>';
+      } else {
+        selected.events.forEach(function(ev) { html += buildEventCardHtml(ev); });
+      }
+      panel.innerHTML = html;
+      panel.classList.remove('hidden');
+    }
+
+    function buildEventCardHtml(ev) {
+      var isHol = (ev.category === 'holiday' || ev.isHoliday);
+      var cat = isHol ? 'holiday' : (ev.category || 'general');
+      var catColor = (cat === 'exam') ? 'bg-rose-50 border-rose-200 text-rose-800' :
+                     (cat === 'holiday') ? 'bg-amber-50 border-amber-200 text-amber-800' :
+                     (cat === 'event') ? 'bg-sky-50 border-sky-200 text-sky-800' :
+                     'bg-slate-50 border-slate-200 text-slate-800';
+      var shownGrade = gradeLabelFor(ev);
+      var badgeText = isHol ? 'כלל בית ספרי' : ((shownGrade && shownGrade !== 'כל השכבות') ? shownGrade : '');
+      var gradeBadge = badgeText ? '<span class="px-2 py-0.5 rounded-md bg-white/80 border border-current">' + escapeHtml(badgeText) + '</span>' : '';
+      return '<div class="p-3.5 rounded-2xl border ' + catColor + ' space-y-1.5">' +
+        '<div class="flex items-center justify-between text-xs font-bold">' +
+          '<span>' + escapeHtml(isHol ? 'חופשה / חג' : (ev.categoryLabel || 'אירוע')) + '</span>' +
+          gradeBadge +
+        '</div>' +
+        '<div class="text-sm font-black text-slate-900 leading-snug">' + escapeHtml(eventDisplayText(ev)) + '</div>' +
+      '</div>';
+    }
+
+    
+    
+    
+    function getFilteredEventsList() {
+      var seen = {};
+      var list = [];
+      
+      var now = new Date();
+      var todayIso = now.getFullYear() + '-' + ('0' + (now.getMonth() + 1)).slice(-2) + '-' + ('0' + now.getDate()).slice(-2);
+      getAllFlatEvents().forEach(function(ev) {
+        if (!ev.isoDate || ev.isoDate < todayIso || !isEventMatch(ev)) return;
+        var key = ev.isoDate + '___' + ev.text.replace(/[׳״'"״׳\s\-]/g, '').toLowerCase();
+        if (seen[key]) return;
+        seen[key] = true;
+        list.push(ev);
+      });
+      list.sort(function(a, b) { return a.isoDate < b.isoDate ? -1 : (a.isoDate > b.isoDate ? 1 : 0); });
+      return list;
+    }
+
+    function shortDate(iso) {
+      var p = iso.split('-');
+      return parseInt(p[2], 10) + '/' + parseInt(p[1], 10);
+    }
+
+    function renderSubjectResults() {
+      var panel = document.getElementById('subjectResultsPanel');
+      if (!filterSubject && !filterSearch) {
+        panel.classList.add('hidden');
+        return;
+      }
+
+      var list = getFilteredEventsList();
+      var titleParts = [];
+      if (filterSubject) titleParts.push(filterSubject);
+      if (filterSearch) titleParts.push('"' + filterSearch + '"');
+      if (filterGrade) titleParts.push('שכבה ' + filterGrade);
+      if (filterClass) titleParts.push('כיתה ' + filterClass);
+      var title = titleParts.join(' | ');
+
+      document.getElementById('subjectResultsTitle').innerText = list.length + ' אירועים קרובים עבור: ' + title;
+
+      var lines = ['לוח מבחנים ואירועים - ' + title, ''];
+      if (list.length === 0) lines.push('לא נמצאו אירועים');
+      list.forEach(function(ev) {
+        var isHol = (ev.category === 'holiday' || ev.isHoliday);
+        var shownGrade = gradeLabelFor(ev);
+        var gradePart = (!isHol && shownGrade && shownGrade !== 'כל השכבות') ? '[' + shownGrade + '] ' : '';
+        var dayPart = ev.dayOfWeek ? 'יום ' + ev.dayOfWeek + ' ' : '';
+        lines.push(dayPart + shortDate(ev.isoDate) + ': ' + gradePart + eventDisplayText(ev));
+      });
+      document.getElementById('subjectResultsText').value = lines.join('\n');
+      panel.classList.remove('hidden');
+    }
+
+    function sendSubjectResultsToWhatsApp() {
+      var text = document.getElementById('subjectResultsText').value;
+      window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
+    }
+
+    function copySubjectResults() {
+      var box = document.getElementById('subjectResultsText');
+      var btn = document.getElementById('copyResultsBtn');
+      var done = function() {
+        btn.innerText = 'הועתק!';
+        setTimeout(function() { btn.innerText = 'העתקה'; }, 1500);
+      };
+      box.select();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(box.value).then(done, function() {
+          document.execCommand('copy');
+          done();
+        });
+      } else {
+        document.execCommand('copy');
+        done();
+      }
+    }
+
+    function renderApp() {
+      renderSubjectResults();
+      if (activeTab === 'calendar') {
+        renderCalendar();
+      } else {
+        renderTableView();
+      }
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+  </script>
+
+</body>
+</html>

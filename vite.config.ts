@@ -50,9 +50,25 @@ function imageUploadPlugin(): Plugin {
   };
 }
 
+// Local dev only: serves the same handler that Netlify runs at /api/calendar
+function examCalendarDevPlugin(): Plugin {
+  return {
+    name: 'exam-calendar-dev-plugin',
+    configureServer(server) {
+      server.middlewares.use('/api/calendar', async (req, res) => {
+        const { default: handler } = await import('./netlify/functions/calendar.mjs');
+        const response: Response = await handler(new Request('http://localhost' + req.originalUrl));
+        res.statusCode = response.status;
+        response.headers.forEach((value, key) => res.setHeader(key, value));
+        res.end(await response.text());
+      });
+    }
+  };
+}
+
 export default defineConfig(() => {
   return {
-    plugins: [react(), tailwindcss(), imageUploadPlugin()],
+    plugins: [react(), tailwindcss(), imageUploadPlugin(), examCalendarDevPlugin()],
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),
