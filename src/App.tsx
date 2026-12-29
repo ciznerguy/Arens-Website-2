@@ -1031,7 +1031,7 @@ export default function App() {
                 rel="noopener noreferrer"
                 className="shrink-0 inline-flex items-center px-3 py-1 rounded-lg bg-orange-500 hover:bg-orange-600 text-white text-xs font-black whitespace-nowrap shadow-md transition-colors [text-shadow:none]"
               >
-                לוח מבחנים
+                לוח מבחנים חט"ע
               </a>
             </div>
           </div>

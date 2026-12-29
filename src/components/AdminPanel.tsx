@@ -3794,7 +3794,7 @@ export default function AdminPanel({ onClose, onNavigateToPage, activeTheme, onT
                           dir="ltr"
                         />
                         <p className="text-[10px] text-school-muted">
-                          קישור זה נפתח בלשונית חדשה בלחיצה על כפתור "לוח מבחנים" הכתום בראש האתר.
+                          קישור זה נפתח בלשונית חדשה בלחיצה על כפתור "לוח מבחנים חט״ע" הכתום בראש האתר.
                         </p>
                       </div>
                     </div>
