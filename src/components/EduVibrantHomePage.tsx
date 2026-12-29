@@ -32,6 +32,7 @@ import {
   Youtube
 } from 'lucide-react';
 import { LearningSpacesSection } from './LearningSpaces';
+import { EventTickets } from './EventTickets';
 import { SchoolMajor, StaffMember } from '../types';
 import { NewsArticle } from '../data';
 import { allTeachersList } from '../data/teachersList';
@@ -264,6 +265,9 @@ export default function EduVibrantHomePage({
           </div>
         </div>
       </section>
+
+      {/* Event invitations as admission tickets; each one disappears after its event day */}
+      <EventTickets />
 
       {/* ============================================================== */}
       {/* 2. QUICK ACCESS TO GRADES (שכבות בית הספר)                     */}
